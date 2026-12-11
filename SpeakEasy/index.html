@@ -1,0 +1,1156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dataset Training · SpeakEasy</title>
+<meta name="claude:search" content="SpeakEasy is an accessible voice dataset training page for dysarthric speech. People read sentences aloud, track which ones they have recorded, and import or export a progress file to continue later. Warm cream and clay colors with high contrast, large buttons, an about section at the top and recording instructions beside the trainer. Similar to a voice data collection or speech recording tool. Connect your own server to hear each phrase, get a score after every recording and personalize the model to your voice. A second tab tests a trained model with a Record button and a Speak button, plus a dictation section explaining how to load a Whisper model into the Handy app.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&family=Fraunces:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E8C5A5; --bg2:#EFD3B8; --surface:#FBF1E6; --ink:#2A1709; --accent:#7A2E0E; --on-accent:#FFF8F0;
+  --line:#7A2E0E; --focus:#1F3A8A; --shadow:rgba(122,46,14,.22); --soft:#F3DFCB;
+  color-scheme:light; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#241308;--bg2:#2D190B;--surface:#3C2412;--ink:#F8EADC;--accent:#E8C5A5;--on-accent:#2A1709;--line:#E8C5A5;--focus:#FFD98A;--shadow:rgba(0,0,0,.45);--soft:#4A2D17;color-scheme:dark}
+}
+:root[data-theme="dark"]{--bg:#241308;--bg2:#2D190B;--surface:#3C2412;--ink:#F8EADC;--accent:#E8C5A5;--on-accent:#2A1709;--line:#E8C5A5;--focus:#FFD98A;--shadow:rgba(0,0,0,.45);--soft:#4A2D17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);background-image:radial-gradient(60rem 30rem at 85% -5%,var(--bg2),transparent 70%);color:var(--ink);font-family:"Atkinson Hyperlegible",Verdana,Arial,sans-serif;font-size:1.2rem;line-height:1.6}
+:focus-visible{outline:4px solid var(--focus);outline-offset:3px}
+h1,h2,h3{font-family:Fraunces,Georgia,"Times New Roman",serif;line-height:1.15;margin:0 0 .6rem;letter-spacing:-.01em}
+h1{font-size:clamp(2.1rem,6vw,3.2rem)} h2{font-size:1.9rem} h3{font-size:1.4rem;margin:0}
+p{margin:0 0 1rem}
+.wrap{max-width:74rem;margin:0 auto;padding:0 1.25rem}
+.skip{position:absolute;left:1rem;top:-5rem;background:var(--accent);color:var(--on-accent);padding:1rem 1.25rem;border-radius:.6rem;z-index:20}
+.skip:focus{top:1rem}
+
+header{padding:1.25rem 0 .5rem}
+.logo{display:flex;align-items:center;gap:.75rem;width:fit-content}
+.logo svg{width:3.5rem;height:3.5rem;flex:none}
+.logo span{font-family:Fraunces,Georgia,serif;font-size:1.9rem;font-weight:700}
+
+.card{background:var(--surface);border:2px solid var(--line);border-radius:1.5rem;padding:1.5rem;box-shadow:0 6px 0 var(--shadow)}
+.about{margin:1rem 0 2rem;display:grid;gap:1.5rem;align-items:center}
+.about .eyebrow{display:inline-block;background:var(--accent);color:var(--on-accent);font-weight:700;font-size:1rem;padding:.25rem .9rem;border-radius:2rem;margin-bottom:.9rem}
+.about p{max-width:46rem;font-size:1.25rem}
+.pillars{display:grid;gap:.75rem;list-style:none;margin:0;padding:0}
+.pillars li{display:flex;gap:.75rem;align-items:flex-start;background:var(--soft);border-radius:1rem;padding:.8rem 1rem;font-weight:700}
+.pillars svg{width:1.6rem;height:1.6rem;flex:none;margin-top:.15rem;color:var(--accent)}
+:root[data-theme="dark"] .pillars svg{color:var(--accent)}
+
+.layout{display:grid;gap:2rem;padding-bottom:3rem;align-items:start}
+.sub{margin:0 0 1.25rem;font-size:1.15rem}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;padding:.5rem 1.4rem;border:3px solid var(--line);border-radius:.9rem;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.btn svg{width:1.4rem;height:1.4rem;flex:none}
+.btn:hover:not(:disabled){background:var(--accent);color:var(--on-accent)}
+.btn.primary{background:var(--accent);color:var(--on-accent)}
+.btn.primary:hover:not(:disabled){background:var(--ink);color:var(--surface)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.row{display:flex;flex-wrap:wrap;gap:.75rem}
+.status{min-height:1.6em;margin:.75rem 0 0;font-size:1.05rem;font-weight:700}
+.io{background:var(--soft);border-radius:1rem;padding:1rem;margin-bottom:1.5rem}
+.io h3{font-size:1.15rem;margin-bottom:.6rem}
+
+.meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.25rem 1rem;font-weight:700;margin-bottom:.5rem}
+.track{height:1.1rem;border:3px solid var(--line);border-radius:1rem;background:var(--surface);overflow:hidden;margin-bottom:1rem}
+.fill{height:100%;width:0;background:var(--accent);transition:width .3s}
+.jump{margin-bottom:1.5rem;background:var(--soft);border-radius:1rem;padding:.25rem 1rem}
+.jump summary{min-height:3.5rem;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.chips{list-style:none;padding:0;margin:0 0 .75rem}
+.chips>li{margin-bottom:1rem}
+.cat{display:block;font-weight:700;font-size:1.05rem}
+.row2{display:flex;flex-wrap:wrap;gap:.5rem;list-style:none;padding:0;margin:.4rem 0 0}
+.chip{min-width:3rem;height:3rem;padding:0 .5rem;border:3px solid var(--line);border-radius:.8rem;background:var(--surface);color:var(--ink);font:inherit;font-weight:700;cursor:pointer}
+.chip.done{background:var(--soft)}
+.chip[aria-current="true"]{background:var(--accent);color:var(--on-accent)}
+.sentence{background:var(--soft);border:3px dashed var(--line);border-radius:1.25rem;padding:1.75rem 1.25rem;text-align:center;margin-bottom:1.5rem}
+.sentence small{display:block;font-weight:700;font-size:1rem;margin-bottom:.4rem}
+.sentence q{display:block;font-family:Fraunces,Georgia,serif;font-size:clamp(1.7rem,4.5vw,2.3rem);line-height:1.3;font-weight:600;quotes:"“" "”"}
+.mic-wrap{display:flex;flex-direction:column;align-items:center;gap:.6rem;margin-bottom:1.5rem}
+.mic{width:9.5rem;height:9.5rem;border-radius:50%;border:6px solid var(--line);background:var(--accent);color:var(--on-accent);display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 0 var(--shadow)}
+.mic svg{width:3.75rem;height:3.75rem}
+.mic.on{background:var(--surface);color:var(--ink);animation:pulse 1.6s ease-in-out infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 var(--accent)}50%{box-shadow:0 0 0 14px transparent}}
+.mic-label{font-size:1.3rem;font-weight:700;margin:0;text-align:center}
+.note{font-size:1rem;margin:0;text-align:center}
+.hint{display:block;margin-top:.75rem;font-size:1.1rem}
+.takes{margin-top:1rem;font-weight:700;font-size:1.05rem}
+.dots{display:flex;gap:.4rem;justify-content:center;margin-bottom:.4rem}
+.dot{width:1.1rem;height:1.1rem;border-radius:50%;border:3px solid var(--line)}
+.dot.opt{border-style:dashed}
+.dot.full{background:var(--accent)}
+.chip.part{border-style:dashed}
+.mic:disabled{opacity:.55;cursor:not-allowed;animation:none}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.75rem}
+.nav .btn{flex:1;max-width:14rem}
+
+.logo{text-decoration:none;color:var(--ink)}
+.tabs{margin-top:1rem}
+.tabs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;max-width:38rem}
+.tabs a{display:flex;align-items:center;justify-content:center;min-height:4rem;padding:.5rem 1rem;border:3px solid var(--line);border-radius:1rem;color:var(--ink);background:var(--surface);font-weight:700;font-size:1.2rem;text-decoration:none;text-align:center;box-shadow:0 4px 0 var(--shadow)}
+.tabs a:hover{background:var(--soft)}
+.tabs a[aria-current="page"]{background:var(--accent);color:var(--on-accent)}
+.stack{display:grid;gap:1.5rem;max-width:48rem;margin:1.5rem auto 3rem}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:1rem;margin-bottom:1rem}
+select{width:100%;min-height:3.5rem;padding:.5rem 1rem;font:inherit;font-size:1.15rem;border:3px solid var(--line);border-radius:.9rem;background:var(--surface);color:var(--ink)}
+.pane{display:grid;gap:1.5rem}
+.pane[hidden]{display:none}
+.subtabs{margin-top:1rem}
+.subtabs ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));gap:.6rem}
+.subtabs a{display:flex;align-items:center;justify-content:center;min-height:3.75rem;padding:.5rem 1rem;border:3px solid var(--line);border-radius:.9rem;color:var(--ink);background:var(--surface);font-weight:700;text-decoration:none;text-align:center;line-height:1.2}
+.subtabs a:hover{background:var(--soft)}
+.subtabs a[aria-current="page"]{background:var(--ink);color:var(--surface)}
+code{font-family:ui-monospace,Consolas,Menlo,monospace;background:var(--soft);padding:.1rem .4rem;border-radius:.4rem;font-size:.92em;overflow-wrap:anywhere}
+.step ul{margin:.5rem 0 0;padding-left:1.4rem}
+.step li{margin-bottom:.6rem}
+.step p:last-child{margin-bottom:0}
+.step header{display:flex;align-items:center;gap:.75rem;padding:0;margin-bottom:.75rem}
+.step h2{font-size:1.5rem;margin:0}
+.step a{color:var(--accent);font-weight:700}
+.label{display:block;font-weight:700;margin-bottom:.5rem}
+.btn.big{width:100%;min-height:5rem;font-size:1.5rem}
+.btn.big svg{width:2rem;height:2rem}
+textarea{width:100%;min-height:9rem;font:inherit;font-size:1.4rem;line-height:1.5;padding:1rem;border:3px solid var(--line);border-radius:1rem;background:var(--surface);color:var(--ink);resize:vertical}
+.output{min-height:9rem;padding:1rem;border:3px dashed var(--line);border-radius:1rem;background:var(--soft);font-size:1.4rem;line-height:1.5;cursor:default;-webkit-user-select:none;user-select:none}
+.output:empty::before{content:"Your words will appear here.";opacity:.85}
+.guide{display:grid;gap:1rem}
+.info{padding:1.25rem}
+.info header{display:flex;align-items:center;gap:.75rem;padding:0;margin-bottom:.75rem}
+.badge{flex:none;width:2.4rem;height:2.4rem;border-radius:50%;background:var(--accent);color:var(--on-accent);display:grid;place-items:center;font-weight:700}
+.info ul,.info ol{margin:0;padding-left:1.4rem}
+.info li{margin-bottom:.6rem}
+.info li:last-child{margin-bottom:0}
+.info li::marker{font-weight:700;color:var(--accent)}
+.info p:last-child{margin:0}
+.tips{background:var(--soft)}
+footer{padding:0 0 2rem;font-size:1rem}
+
+@media (min-width:62rem){
+  .about{grid-template-columns:1.5fr 1fr}
+  .layout{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+  .guide{position:sticky;top:1rem}
+}
+@media (max-width:30rem){body{font-size:1.1rem}.logo span{font-size:1.6rem}.nav .btn{max-width:none}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mic.on{animation:none;box-shadow:0 0 0 10px var(--accent)}.fill{transition:none}}
+
+[hidden]{display:none!important}
+.srv label{display:block;font-weight:700;margin:.6rem 0 .3rem}
+.srv input[type=text],.srv input[type=password]{width:100%;min-height:3.5rem;padding:.5rem 1rem;font:inherit;font-size:1.1rem;border:3px solid var(--line);border-radius:.9rem;background:var(--surface);color:var(--ink)}
+.srv details{margin-top:.5rem}.srv summary{min-height:3rem;display:flex;align-items:center;font-weight:700;cursor:pointer}
+.chk{display:flex;align-items:center;gap:.6rem;font-weight:700;font-size:1.05rem;min-height:2.75rem}
+.chk input{width:1.6rem;height:1.6rem;accent-color:var(--accent)}
+.banner{background:var(--soft);border:3px solid var(--line);border-radius:1rem;padding:.9rem 1rem;margin-bottom:1.25rem;font-weight:700}
+.result{background:var(--soft);border:3px solid var(--line);border-radius:1.25rem;padding:1.25rem;margin-bottom:1.25rem}
+.result h3{font-size:1.15rem;margin:0 0 .4rem}
+.result .output{min-height:3.5rem;font-size:1.3rem;margin-bottom:1rem}
+.score{display:flex;align-items:baseline;gap:.75rem;flex-wrap:wrap;margin-bottom:.5rem}
+.score strong{font-family:Fraunces,Georgia,serif;font-size:2.4rem;line-height:1}
+.bar{height:1.1rem;border:3px solid var(--line);border-radius:1rem;background:var(--surface);overflow:hidden;margin:.4rem 0 .8rem}
+.bar>div{height:100%;background:var(--accent)}
+.final li{margin-bottom:.6rem;overflow-wrap:anywhere}
+.mic.busy{opacity:.7;animation:none}
+pre{background:var(--soft);border:2px solid var(--line);border-radius:.8rem;padding:.8rem 1rem;overflow-x:auto;font-size:.95rem;margin:.5rem 0}pre code{background:none;padding:0;overflow-wrap:normal}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" id="skip">Skip to main content</a>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#training" aria-label="SpeakEasy, go to Training">
+      <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+        <path d="M32 6C17.1 6 6 15.8 6 28c0 6.4 3.1 12.1 8.2 16.1L12 57l12.4-7.2c2.4.6 5 .9 7.6.9 14.9 0 26-9.8 26-22.7S46.9 6 32 6z" fill="var(--accent)"/>
+        <g stroke="var(--on-accent)" stroke-width="4" stroke-linecap="round"><line x1="20" y1="25" x2="20" y2="31"/><line x1="27" y1="19" x2="27" y2="37"/><line x1="34" y1="22" x2="34" y2="34"/><line x1="41" y1="16" x2="41" y2="40"/><line x1="48" y1="24" x2="48" y2="32"/></g>
+      </svg>
+      <span>SpeakEasy</span>
+    </a>
+    <nav class="tabs" aria-label="Main">
+      <ul>
+        <li><a href="#training" data-tab="training">Training</a></li>
+        <li><a href="#test" data-tab="test">Test your model</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap" id="main" tabindex="-1">
+  <div id="view-training">
+  <section class="card about" aria-labelledby="about-h">
+    <div>
+      <span class="eyebrow">About us</span>
+      <h1 id="about-h">Helping speech tools understand every voice.</h1>
+      <p>SpeakEasy helps train speech models so that dysarthric speech can be understood by different text-to-speech (TTS) and speech-to-text (STT) tools. To do that well, we need real examples. Every sentence you record helps make these tools work for more people.</p>
+    </div>
+    <ul class="pillars">
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Built to be easy for everyone</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>High contrast, large buttons, keyboard friendly</li>
+      <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Stop and pick up again whenever you like</li>
+    </ul>
+  </section>
+
+  <div class="layout">
+    <!-- TRAINER -->
+    <section class="card" id="trainer" aria-labelledby="train-h" tabindex="-1">
+      <h2 id="train-h">Dataset Training</h2>
+      <p class="sub">Read each prompt out loud 3 to 5 times, one take at a time.</p>
+
+      <div class="io srv" id="srv">
+        <h3>Personalize your model</h3>
+        <p style="margin:.4rem 0 .6rem">Connect to your SpeakEasy server to hear each phrase, get a score after every recording, and let the model learn your voice. Without a server you can still record practice takes below.</p>
+        <details id="srv-d"><summary>Server address</summary>
+          <label for="srv-url">Server address (for example http://localhost:8000)</label>
+          <input type="text" id="srv-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="Leave empty if this page is served by your server">
+          <label for="srv-key">Access key (only if your server needs one)</label>
+          <input type="password" id="srv-key" autocomplete="off">
+        </details>
+        <div class="row" style="margin-top:.75rem"><button class="btn primary" id="srv-go" type="button">Connect to server</button></div>
+        <p class="status" id="srv-status" role="status"></p>
+      </div>
+
+      <div class="io">
+        <h3>Save and load your work</h3>
+        <div class="row">
+          <button class="btn" id="import" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v3h16v-3"/></svg>Import data
+          </button>
+          <button class="btn primary" id="export" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 15V3m0 0L8 7m4-4 4 4M4 17v3h16v-3"/></svg>Export data
+          </button>
+        </div>
+        <input type="file" id="file" accept=".zip,.json,application/zip,application/json" hidden>
+        <p class="status" id="io-status" role="status"></p>
+      </div>
+
+      <div class="meta"><span id="pos">Sentence 1 of 12</span><span id="count">0 of 12 recorded</span></div>
+      <div class="track" aria-hidden="true"><div class="fill" id="fill"></div></div>
+      <details class="jump"><summary>Jump to a prompt</summary><ul class="chips" id="chips"></ul></details>
+
+      <div class="sentence"><small id="s-num">Sentence 1</small><q id="s-text"></q><span class="hint" id="s-note"></span><div class="takes"><div class="dots" id="dots" aria-hidden="true"></div><span id="takes-text"></span></div></div>
+
+      <div class="mic-wrap">
+        <button class="mic" id="mic" type="button" aria-label="Record"></button>
+        <p class="mic-label" id="mic-label" aria-live="polite">Tap to record</p>
+        <div class="row" style="justify-content:center"><button class="btn" id="play" type="button" disabled>Play last take</button><button class="btn" id="undo" type="button">Undo last take</button></div>
+        <p class="note">Tap Export data to download a zip with all your recordings and your progress. Nothing is sent anywhere. Recordings only stay on this page until you export.</p>
+      </div>
+
+      <div class="nav">
+        <button class="btn" id="prev" type="button">← Previous</button>
+        <button class="btn primary" id="next" type="button">Next →</button>
+      </div>
+    </section>
+
+    <!-- PERSONALIZE -->
+    <section class="card" id="pflow" aria-labelledby="pf-h" tabindex="-1" hidden>
+      <h2 id="pf-h">Personalize your model</h2>
+      <p class="sub" id="pf-sub"></p>
+      <div class="banner" id="pf-banner" role="status" hidden></div>
+      <div id="pf-start" hidden>
+        <div class="row" style="margin-bottom:1.5rem"><button class="btn big primary" id="pf-new" type="button">Start a new session</button></div>
+        <h3>Continue with a saved model</h3>
+        <p style="margin:.25rem 0 .6rem">Pick a saved session or an imported model. You will see the phrase you are up to, and the model keeps learning from where it left off.</p>
+        <label class="label" for="pf-saved">Saved sessions and models</label>
+        <select id="pf-saved"></select>
+        <div class="row" style="margin-top:.75rem"><button class="btn primary" id="pf-continue" type="button">Continue with this model</button></div>
+        <h3 style="margin-top:1.5rem">Import a model</h3>
+        <p style="margin:.25rem 0 .6rem">Have a model from before? Choose its zip file, or the folder itself (the one with <code>adapter_model.safetensors</code> inside).</p>
+        <div class="row"><button class="btn" id="pf-imp-zip" type="button">Choose a zip file</button><button class="btn" id="pf-imp-dir" type="button">Choose a folder</button></div>
+        <input type="file" id="pf-zip-in" accept=".zip,application/zip" hidden>
+        <input type="file" id="pf-dir-in" webkitdirectory multiple hidden>
+      </div>
+      <div id="pf-main" hidden>
+        <div class="meta"><span id="pf-pos"></span><span id="pf-count"></span></div>
+        <div class="track" aria-hidden="true"><div class="fill" id="pf-fill"></div></div>
+        <div class="sentence"><small id="pf-kind"></small><q id="pf-text"></q><span class="hint" id="pf-why"></span>
+          <div class="row" style="justify-content:center;margin-top:1rem"><button class="btn" id="pf-hear" type="button">Hear it</button></div></div>
+        <div class="mic-wrap">
+          <button class="mic" id="pf-mic" type="button" aria-label="Record"></button>
+          <p class="mic-label" id="pf-mic-label" aria-live="polite">Tap to record</p>
+          <label class="chk"><input type="checkbox" id="pf-auto"> Stop by itself after a long pause</label>
+        </div>
+        <div class="result" id="pf-result" hidden>
+          <h3>What the model heard</h3>
+          <div class="output" id="pf-heard"></div>
+          <h3>Word error rate (WER)</h3>
+          <div class="score"><strong id="pf-wer"></strong><span id="pf-verdict"></span></div>
+          <div class="bar" aria-hidden="true"><div id="pf-wer-bar" style="width:0"></div></div>
+          <p id="pf-note" role="status" style="margin:0"></p>
+        </div>
+        <div class="nav">
+          <button class="btn" id="pf-undo" type="button" hidden>Undo last recording</button>
+          <button class="btn" id="pf-skip" type="button">Skip this phrase</button>
+          <button class="btn primary" id="pf-next" type="button" hidden>Next phrase</button>
+        </div>
+        <div class="row" style="margin-top:1.25rem"><button class="btn" id="pf-finish" type="button">Finish and build my model</button></div>
+      </div>
+      <div id="pf-final" class="final" hidden>
+        <h3>Your personalized model</h3>
+        <ul id="pf-final-list"></ul>
+        <div class="row" style="margin-top:1rem"><button class="btn primary" id="pf-more" type="button">Keep adding phrases</button></div>
+      </div>
+      <p class="status" id="pf-status" role="status"></p>
+      <div class="row" style="margin-top:1rem"><button class="btn" id="pf-restart" type="button">Back to the start</button><button class="btn" id="pf-leave" type="button">Back to practice mode</button></div>
+    </section>
+
+    <!-- INSTRUCTIONS -->
+    <aside class="guide" aria-labelledby="guide-h">
+      <h2 id="guide-h" style="margin-bottom:0">How it works</h2>
+
+      <section class="card info tips" aria-labelledby="g5">
+        <header><span class="badge" aria-hidden="true">★</span><h3 id="g5">Tips</h3></header>
+        <ul>
+          <li>Sessions of 10 to 15 minutes are recommended.</li>
+          <li>If your voice gets tired, export your file and pick up at the next number later.</li>
+          
+        </ul>
+      </section>
+
+      <section class="card info" aria-labelledby="g2">
+        <header><span class="badge" aria-hidden="true">1</span><h3 id="g2">Before you start</h3></header>
+        <ul>
+          <li>Pick a quiet room. Turn off fans, TV, music, and notifications.</li>
+          <li>Close the door and windows. Ask others to stay quiet.</li>
+          <li>Put the phone or mic in the same spot every time, about 6 inches from your mouth. Don’t move it.</li>
+        </ul>
+      </section>
+
+      <section class="card info" aria-labelledby="g1">
+        <header><span class="badge" aria-hidden="true">2</span><h3 id="g1">Import your data</h3></header>
+        <p>If you have a saved zip (or an older progress file), tap <strong>Import data</strong> to pick up where you left off. If you’re just starting, there’s nothing to import, so you’re done with this step.</p>
+      </section>
+
+
+
+      <section class="card info" aria-labelledby="g3">
+        <header><span class="badge" aria-hidden="true">3</span><h3 id="g3">Recording each prompt</h3></header>
+        <ol>
+          <li>Go to the prompt and read it silently first.</li>
+          <li>Tap record.</li>
+          <li>Wait half a second, then speak.</li>
+          <li>When you’re done, wait half a second, then tap stop.</li>
+          <li>Record each prompt 3 to 5 times. Repeat steps 2 to 4 for every take.</li>
+        </ol>
+      </section>
+
+      <section class="card info" aria-labelledby="g4">
+        <header><span class="badge" aria-hidden="true">4</span><h3 id="g4">Export your data</h3></header>
+        <p>When you finish, or whenever you need a break, tap <strong>Export data</strong>. You get one zip with your recordings, a list of what you said, and your progress. Keep it somewhere you can find it. Next time, tap <strong>Import data</strong> and choose the zip to continue with your recordings back.</p>
+      </section>
+
+      <section class="card info" aria-labelledby="g6">
+        <header><span class="badge" aria-hidden="true">5</span><h3 id="g6">Personalizing your model</h3></header>
+        <p>After you connect, you start with 24 calibration phrases so we can see where you are. Then each phrase works the same way:</p>
+        <ol>
+          <li>Read the phrase and tap <strong>Hear it</strong> if you want to listen first.</li>
+          <li>Tap the microphone, say the phrase, then tap it again to stop.</li>
+          <li>You see what the model heard and your score. Lower is better.</li>
+          <li>If the score is high, the model learns from your recording and asks you to say the phrase again. Similar phrases may be added to practice.</li>
+          <li>Tap <strong>Finish and build my model</strong> when you are ready. Some phrases are only used as a final check.</li>
+        </ol>
+      </section>
+
+    </aside>
+  </div>
+  </div>
+
+  <!-- TEST YOUR MODEL -->
+  <div id="view-test" hidden>
+    <div class="stack">
+      <div>
+        <h1 id="test-h">Test your model</h1>
+        <p class="sub">Pick what you want to test. Both use the model trained on your recordings.</p>
+        <nav class="subtabs" aria-label="Test sections">
+          <ul>
+            <li><a href="#speech-to-speech" data-sub="sts">Speech to speech</a></li>
+            <li><a href="#speech-to-text" data-sub="stt">Speech to text (dictation)</a></li>
+          </ul>
+        </nav>
+      </div>
+
+      <div id="pane-sts" class="pane">
+      <p class="sub" style="margin:0">Your model turns what you say into text, then your device speaks that text out loud.</p>
+      <section class="card step" aria-labelledby="t1">
+        <header><span class="badge" aria-hidden="true">1</span><h2 id="t1">Choose your model</h2></header>
+        <p>Pick which model should listen to you. Models come from your SpeakEasy server: the standard model, or a personal model made after a training session.</p>
+        <div class="fields"><div><label class="label" for="model-sel">Model</label><select id="model-sel"><option value="">Not connected to a server</option></select></div></div>
+        <div class="row"><button class="btn" id="model-refresh" type="button">Refresh the list</button>
+        <button class="btn primary" id="model-up" type="button">Upload a model zip</button>
+        <button class="btn" id="model-dir-btn" type="button">Choose a model folder</button></div>
+        <input type="file" id="model-zip" accept=".zip,application/zip" hidden>
+        <input type="file" id="model-dir" webkitdirectory multiple hidden>
+        <div id="test-connect" class="srv" style="margin-top:1rem">
+          <label for="tc-url">Server address (the link your server printed)</label>
+          <input type="text" id="tc-url" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://…">
+          <label for="tc-key">Access key (only if your server needs one)</label>
+          <input type="password" id="tc-key" autocomplete="off">
+          <div class="row" style="margin-top:.75rem"><button class="btn primary" id="tc-go" type="button">Connect to server</button></div>
+          <p class="status" id="tc-status" role="status"></p>
+        </div>
+        <p class="status" id="model-status" role="status">Connect to your SpeakEasy server to use your own model.</p>
+      </section>
+
+      <section class="card step" aria-labelledby="t2">
+        <header><span class="badge" aria-hidden="true">2</span><h2 id="t2">Record: your model hears you</h2></header>
+        <p>Tap <strong>Record</strong> and speak. Your words appear in the box below. Tap <strong>Stop</strong> when you finish.</p>
+        <button class="btn big primary" id="rec-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg><span id="rec-text">Record</span>
+        </button>
+        <p class="status" id="rec-status" role="status"></p>
+        <span class="label" id="heard-l">What the model heard</span>
+        <div class="output" id="heard" role="group" aria-labelledby="heard-l"></div>
+        <p class="note" style="text-align:left;margin-top:.75rem">The model you chose above does the listening, using your server.</p>
+      </section>
+
+      <section class="card step" aria-labelledby="t3">
+        <header><span class="badge" aria-hidden="true">3</span><h2 id="t3">Speak: hear it out loud</h2></header>
+        <p>Tap <strong>Speak</strong> and your device reads the text above out loud. Pick the voice and speed you like.</p>
+        <div class="fields">
+          <div><label class="label" for="voice">Voice</label><select id="voice"><option value="">Default voice</option></select></div>
+          <div><label class="label" for="rate">Speed</label><select id="rate"><option value="0.6">Very slow</option><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.25">Fast</option></select></div>
+        </div>
+        <button class="btn big primary" id="speak-btn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>Speak
+        </button>
+        <p class="status" id="speak-status" role="status"></p>
+        <p class="note" style="text-align:left">Speak uses your device’s built-in voices, so which voices you see depends on your device and browser.</p>
+      </section>
+      </div>
+
+      <div id="pane-stt" class="pane" hidden>
+        <p class="sub" style="margin:0">Dictation types your words into any app. We use <a href="https://github.com/cjpais/Handy" target="_blank" rel="noopener">Handy</a>, a free app that runs on your own computer and works offline. Handy uses Whisper models, so you can plug in your own.</p>
+
+        <section class="card step" aria-labelledby="d1">
+          <header><span class="badge" aria-hidden="true">1</span><h2 id="d1">Get your model as a Whisper GGML file</h2></header>
+          <p>Handy needs one file that ends in <code>.bin</code> and is a Whisper model in GGML format. If you already have that, skip to step 2.</p>
+          <p>If your trained model is in the usual Hugging Face format, convert it with the <a href="https://github.com/ggml-org/whisper.cpp" target="_blank" rel="noopener">whisper.cpp</a> project. It includes a conversion script named <code>convert-h5-to-ggml.py</code>. Follow its instructions for the exact command.</p>
+        </section>
+
+        <section class="card step" aria-labelledby="d2">
+          <header><span class="badge" aria-hidden="true">2</span><h2 id="d2">Install Handy</h2></header>
+          <p>Download Handy from its <a href="https://github.com/cjpais/Handy/releases" target="_blank" rel="noopener">releases page</a>, install it, and open it. Allow microphone and accessibility permissions when it asks.</p>
+        </section>
+
+        <section class="card step" aria-labelledby="d3">
+          <header><span class="badge" aria-hidden="true">3</span><h2 id="d3">Find Handy’s models folder</h2></header>
+          <p>In Handy, open <strong>Settings</strong>, then <strong>About</strong>, and copy the <strong>App Data Directory</strong> path. Inside that folder, open the <code>models</code> folder. If it isn’t there, create it. Usual locations:</p>
+          <ul>
+            <li>Windows: <code>C:\Users\YourName\AppData\Roaming\com.pais.handy\models</code></li>
+            <li>Mac: <code>~/Library/Application Support/com.pais.handy/models</code></li>
+            <li>Linux: <code>~/.config/com.pais.handy/models</code></li>
+          </ul>
+        </section>
+
+        <section class="card step" aria-labelledby="d4">
+          <header><span class="badge" aria-hidden="true">4</span><h2 id="d4">Add your model</h2></header>
+          <p>Copy your <code>.bin</code> file into the <code>models</code> folder. The file name becomes the model name, so use something clear, like <code>speakeasy-model.bin</code>.</p>
+        </section>
+
+        <section class="card step" aria-labelledby="d5">
+          <header><span class="badge" aria-hidden="true">5</span><h2 id="d5">Choose your model</h2></header>
+          <p>Close Handy completely and open it again. Go to <strong>Settings</strong>, then <strong>Models</strong>. Your file shows up under <strong>Custom Models</strong>. Select it.</p>
+        </section>
+
+        <section class="card step" aria-labelledby="d6">
+          <header><span class="badge" aria-hidden="true">6</span><h2 id="d6">Dictate</h2></header>
+          <p>Click in any text box, press your Handy shortcut, and speak. Depending on your setting, hold the shortcut and let go to finish, or tap it once to start and again to stop. Your words are typed in for you. You can change the shortcut in Handy’s settings.</p>
+        </section>
+
+        <section class="card step tips" aria-labelledby="d7">
+          <header><span class="badge" aria-hidden="true">★</span><h2 id="d7">Good to know</h2></header>
+          <ul>
+            <li>Handy runs on your computer, so your voice isn’t sent to the cloud.</li>
+            <li>If your model doesn’t show up, check that it is a Whisper GGML <code>.bin</code> file and that it sits directly inside the <code>models</code> folder.</li>
+            <li>Custom models come from you, so Handy’s team may not be able to help fix problems with them.</li>
+          </ul>
+        </section>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer><div class="wrap">© SpeakEasy. Name and logo are works in progress.</div></footer>
+
+<script>
+(function(){
+  var G=[
+    {sec:'Non-words',n:'Repeated sounds and pitch',s:[
+      ['ee-p-uh','Say each sound clearly, then repeat the sequence a few times. Original notation: /iy-p-ah/'],
+      ['uh-p-ee','Say each sound clearly, then repeat the sequence a few times. Original notation: /ah-p-iy/'],
+      ['puh-tuh-kuh','Repeat the sequence a few times. Original notation: /p-ah-t-ah-k-ah/'],
+      ['Say “ahh” in a high-pitched voice.','Hold the sound for a few seconds.'],
+      ['Say “ahh” in a low-pitched voice.','Hold the sound for a few seconds.']]},
+    {sec:'Short words',n:'Digits',s:['zero','one','two','three','four','five','six','seven','eight','nine']},
+    {sec:'Short words',n:'Command words',s:['yes','no','up','down','left','right','forward','back','select','menu']},
+    {sec:'Short words',n:'Radio alphabet',s:['alpha','bravo','charlie','delta','echo','foxtrot','golf','hotel','india','juliet','kilo','lima','mike','november','oscar','papa','quebec','romeo','sierra','tango','uniform','victor','whiskey','x-ray','yankee','zulu']},
+    {n:'Short commands and basic needs',s:['Turn on the lights in the living room.','Turn off the television, please.','What time is it right now?','Call my sister and tell her I am running late.','Play some quiet music.','Set the heat to seventy degrees.','I am thirsty, so please bring me some water.','I am tired and I would like to rest.','I need help right now.','Please read the numbers: one, two, three, four, five, six, seven, eight, nine, zero.']},
+    {n:'General / phonetically varied',s:['The quick brown fox jumps over the lazy dog.','The yellow bus stopped quickly beside the old brick library.','Three small birds were sitting on the fence this morning.','We watched the rain fall on the garden for most of the afternoon.','Thank you for your patience, and please have a good evening.','The train to the city leaves at a quarter past nine.','A bright red kite floated high above the quiet harbor.','Most people prefer to walk along the river when the weather is warm.','The teacher asked everyone to take out a pencil and a sheet of paper.','Why did the meeting move to a different room at the last minute?','She quickly packed a small bag and walked down the long hallway.','There were thirty-five new messages waiting when I checked this morning.','The mountain road was closed because of heavy snow and fog.','Could you please tell me how far it is to the nearest station?','Both of the brothers thought the game would be over by noon.','A cool breeze moved through the open window and shook the thin curtains.','I usually check the news before I start working on anything else.','The museum opens at ten, but the garden is open all day.','Everything will look better after a good night of sleep.']},
+    {n:'Study / research',s:['Please open my notes and scroll down to the last page.','I need to finish reading this article before the meeting tomorrow.','Can you send an email to my professor and ask for an extension?','Add a reminder that the assignment is due on Friday at noon.','The results from the experiment look different from what we expected.','Please save this file and create a backup copy in the shared folder.','I would like to run the analysis again with a larger data set.','Scroll up to the table and zoom in on the second column.','Let\'s schedule a call with the group for early next week.','I think the code has a small error somewhere near the beginning.','Please open the next paper and highlight the abstract.','Make a note to check the references before I submit the draft.']},
+    {n:'Communication repair',s:['I did not say that, so please let me try again.','Please wait until I finish the whole sentence before you answer.','I need you to read the letters back to me one at a time.','That was close, but the last word was wrong.','Ask me one question at a time so I can answer yes or no.']},
+    {n:'Care / positioning',s:['Please turn me onto my left side and fix the pillow behind my back.','My right arm is hanging off the edge of the bed.','Please put a blanket over my feet before you leave the room.','Raise the head of the bed about halfway and then stop.']},
+    {n:'Medical / equipment',s:['Please check the tubing on my ventilator because it sounds different.','I have had a headache since this morning and it is getting worse.','Tell the doctor that my chest feels tight when I breathe in.','It\'s time for my afternoon medicine, so please bring a small cup of water.','Please call the nurse because I need suction right away.','My throat feels dry and scratchy, and I think I might be getting sick.','Write down that the pain started around three o\'clock yesterday.']},
+    {n:'Environment / devices',s:['Please open the curtains so the sunshine comes into the room.','The fan is blowing straight at my face, so please turn it away.','Put my laptop on the table where I can see the screen.','Hey Siri, set a timer for fifteen minutes.']},
+    {sec:'Unrestricted sentences',n:'Describe in your own words',s:[
+      ['Describe what you can see in the room right now.','Speak freely in your own words for about 10 seconds.'],
+      ['Tell us about your favorite meal.','Speak freely in your own words for about 10 seconds.'],
+      ['Describe a place you would like to visit.','Speak freely in your own words for about 10 seconds.'],
+      ['Tell us about a typical morning.','Speak freely in your own words for about 10 seconds.'],
+      ['Describe someone who is important to you.','Speak freely in your own words for about 10 seconds.']]}
+  ];
+  var S=[],C=[],N=[];
+  G.forEach(function(g,gi){g.s.forEach(function(t){S.push(Array.isArray(t)?t[0]:t);N.push(Array.isArray(t)?t[1]:'');C.push(gi)})});
+  var $=function(id){return document.getElementById(id)};
+  var rec={},cur=0,on=false,dl,clips={},blobs={},recorder=null,discard=false,starting=false;
+  var MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
+  var STOP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  var MIN=3,MAX=5;
+  function takes(i){return rec[i]||0}
+  function count(){var c=0;S.forEach(function(_,i){if(takes(i)>=MIN)c++});return c}
+  function total(){var t=0;S.forEach(function(_,i){t+=Math.min(takes(i),MIN)});return t}
+  function status(t){$('io-status').textContent=t}
+
+  function render(){
+    var n=S.length,c=count();
+    $('s-text').textContent=S[cur];
+    $('s-note').textContent=N[cur]||'';
+    $('s-num').textContent='Prompt '+(cur+1)+' · '+(G[C[cur]].sec||'Restricted sentences')+' · '+G[C[cur]].n;
+    $('pos').textContent='Prompt '+(cur+1)+' of '+n;
+    $('count').textContent=c+' of '+n+' finished';
+    $('fill').style.width=(total()/(n*MIN)*100)+'%';
+    $('prev').disabled=cur===0;
+    $('next').disabled=cur===n-1;
+    var ul=$('chips'),rows=[];ul.textContent='';
+    G.forEach(function(g){var gl=document.createElement('li'),h=document.createElement('span'),r=document.createElement('ul');h.className='cat';h.textContent=(g.sec||'Restricted sentences')+': '+g.n;r.className='row2';gl.appendChild(h);gl.appendChild(r);ul.appendChild(gl);rows.push(r)});
+    S.forEach(function(_,i){
+      var li=document.createElement('li'),b=document.createElement('button');
+      b.type='button';b.className='chip'+(takes(i)>=MIN?' done':(takes(i)>0?' part':''));
+      b.textContent=(takes(i)>=MIN?'✓ ':'')+(i+1);
+      b.setAttribute('aria-label','Prompt '+(i+1)+', '+takes(i)+(takes(i)===1?' take':' takes')+(takes(i)>=MIN?', finished':''));
+      if(i===cur)b.setAttribute('aria-current','true');
+      b.addEventListener('click',function(){go(i)});
+      li.appendChild(b);rows[C[i]].appendChild(li);
+    });
+    var m=$('mic');
+    m.innerHTML=on?STOP:MIC;
+    m.className='mic'+(on?' on':'');
+    var t=takes(cur);
+    m.setAttribute('aria-label',on?'Stop recording':'Record take '+(t+1));
+    m.disabled=!on&&t>=MAX;
+    $('undo').disabled=on||t===0;
+    $('play').disabled=on||!(clips[cur]&&clips[cur].length);
+    var dd=$('dots');dd.textContent='';
+    for(var k=0;k<MAX;k++){var sp=document.createElement('span');sp.className='dot'+(k<MIN?'':' opt')+(k<t?' full':'');dd.appendChild(sp)}
+    $('takes-text').textContent=t===0?'No takes yet. Record 3 to 5 takes.':(t<MIN?t+' of 3 takes done. Record '+(MIN-t)+' more.':(t<MAX?t+' takes done. Minimum reached. You can add up to '+(MAX-t)+' more.':'All 5 takes recorded.'));
+    $('mic-label').textContent=on?'Recording… tap to stop':(t>=MAX?'All 5 takes done. Go to the next prompt.':(t>=MIN?'Tap for an extra take (optional)':'Tap to record take '+(t+1)));
+  }
+  function go(i){if(recorder&&recorder.state==='recording'){discard=true;recorder.stop()}on=false;cur=i;render()}
+
+  function startTake(){
+    if(starting)return;
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){$('mic-label').textContent='Recording isn’t supported in this browser.';return}
+    starting=true;
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(s){
+      var idx=cur,ch=[],r=new MediaRecorder(s);
+      recorder=r;discard=false;
+      r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+      r.onstop=function(){
+        s.getTracks().forEach(function(t){t.stop()});
+        if(!discard&&ch.length){
+          var bl=new Blob(ch,{type:r.mimeType||'audio/webm'});(clips[idx]=clips[idx]||[]).push(URL.createObjectURL(bl));(blobs[idx]=blobs[idx]||[]).push(bl);
+          rec[idx]=Math.min(takes(idx)+1,MAX);
+          if(count()===S.length)status('All prompts finished. Tap Export data to save your file.');
+        }
+        discard=false;recorder=null;on=false;render();
+      };
+      r.start();on=true;starting=false;render();
+    }).catch(function(){starting=false;$('mic-label').textContent='We couldn’t use the microphone. Allow microphone access in your browser, then try again.'});
+  }
+  $('mic').addEventListener('click',function(){
+    if(on){if(recorder&&recorder.state==='recording')recorder.stop();return}
+    startTake();
+  });
+  $('play').addEventListener('click',function(){
+    var c=clips[cur];
+    if(c&&c.length){var a=new Audio(c[c.length-1]);a.play().catch(function(){})}
+  });
+  $('prev').addEventListener('click',function(){if(cur>0)go(cur-1)});
+  $('undo').addEventListener('click',function(){if(takes(cur)>0){rec[cur]=takes(cur)-1;if(!rec[cur])delete rec[cur];var c=clips[cur];if(c&&c.length)URL.revokeObjectURL(c.pop());if(blobs[cur]&&blobs[cur].length)blobs[cur].pop();render()}});
+  $('next').addEventListener('click',function(){if(cur<S.length-1)go(cur+1)});
+  $('skip').addEventListener('click',function(e){e.preventDefault();var t=$('main');t.focus();t.scrollIntoView()});
+
+  /* ---- zip export / import (no server needed) ---- */
+  var CRC=(function(){var t=[];for(var n=0;n<256;n++){var c=n;for(var k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+  function crc32(u){var c=0xFFFFFFFF;for(var i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}
+  function utf8(s){return new TextEncoder().encode(s)}
+  window.SEzip=function(f){return makeZip(f)};
+  function makeZip(files){ /* files: [{name,data:Uint8Array}] stored, no compression */
+    var parts=[],central=[],off=0;
+    files.forEach(function(f){
+      var nm=utf8(f.name),crc=crc32(f.data),h=new DataView(new ArrayBuffer(30));
+      h.setUint32(0,0x04034b50,true);h.setUint16(4,20,true);h.setUint16(6,0x0800,true);h.setUint16(8,0,true);h.setUint16(10,0,true);h.setUint16(12,0x21,true);
+      h.setUint32(14,crc,true);h.setUint32(18,f.data.length,true);h.setUint32(22,f.data.length,true);h.setUint16(26,nm.length,true);h.setUint16(28,0,true);
+      parts.push(h.buffer,nm,f.data);
+      var c=new DataView(new ArrayBuffer(46));
+      c.setUint32(0,0x02014b50,true);c.setUint16(4,20,true);c.setUint16(6,20,true);c.setUint16(8,0x0800,true);c.setUint16(10,0,true);c.setUint16(12,0,true);c.setUint16(14,0x21,true);
+      c.setUint32(16,crc,true);c.setUint32(20,f.data.length,true);c.setUint32(24,f.data.length,true);c.setUint16(28,nm.length,true);c.setUint32(42,off,true);
+      central.push(c.buffer,nm);off+=30+nm.length+f.data.length;
+    });
+    var cl=0;central.forEach(function(p){cl+=p.byteLength!==undefined?p.byteLength:p.length});
+    var e=new DataView(new ArrayBuffer(22));e.setUint32(0,0x06054b50,true);e.setUint16(8,files.length,true);e.setUint16(10,files.length,true);e.setUint32(12,cl,true);e.setUint32(16,off,true);
+    return new Blob(parts.concat(central,[e.buffer]),{type:'application/zip'});
+  }
+  function readZip(buf){ /* -> Promise<{name:Uint8Array}> supports stored and deflate */
+    var u=new Uint8Array(buf),v=new DataView(buf),i=u.length-22;
+    while(i>=0&&v.getUint32(i,true)!==0x06054b50)i--;
+    if(i<0)return Promise.reject(new Error('zip'));
+    var n=v.getUint16(i+10,true),p=v.getUint32(i+16,true),jobs=[],dec=new TextDecoder();
+    for(var k=0;k<n;k++){
+      var method=v.getUint16(p+10,true),csz=v.getUint32(p+20,true),nl=v.getUint16(p+28,true),xl=v.getUint16(p+30,true),cl=v.getUint16(p+32,true),lo=v.getUint32(p+42,true);
+      var name=dec.decode(u.subarray(p+46,p+46+nl));
+      var ds=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true),raw=u.subarray(ds,ds+csz);
+      (function(name,method,raw){
+        if(method===0)jobs.push(Promise.resolve([name,raw]));
+        else if(method===8&&window.DecompressionStream)jobs.push(new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer().then(function(b){return[name,new Uint8Array(b)]}));
+        else jobs.push(Promise.reject(new Error('zip')));
+      })(name,method,raw);
+      p+=46+nl+xl+cl;
+    }
+    return Promise.all(jobs).then(function(a){var o={};a.forEach(function(x){o[x[0].split('/').pop()]=x[1]});return o});
+  }
+  function toWav16k(blob){ /* any recording -> {bytes, secs} 16 kHz mono 16-bit WAV */
+    return blob.arrayBuffer().then(function(ab){
+      var AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
+      return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej)}).then(function(b){
+        try{ctx.close()}catch(e){}
+        var n=Math.max(1,Math.ceil(b.duration*16000)),off=new OfflineAudioContext(1,n,16000),s=off.createBufferSource();
+        s.buffer=b;s.connect(off.destination);s.start();return off.startRendering();
+      });
+    }).then(function(out){
+      var d=out.getChannelData(0),b=new ArrayBuffer(44+d.length*2),v=new DataView(b);
+      function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+      w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+      for(var i=0;i<d.length;i++){var x=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,x<0?x*32768:x*32767,true)}
+      return{bytes:new Uint8Array(b),secs:d.length/16000};
+    });
+  }
+  function cleanText(t){return t.toLowerCase().replace(/-/g,' ').replace(/[^a-z' ]/g,'').replace(/\s+/g,' ').trim()}
+  function csvCell(x){x=String(x);return /[",\n]/.test(x)?'"'+x.replace(/"/g,'""')+'"':x}
+  function pad(n,l){n=String(n);while(n.length<l)n='0'+n;return n}
+
+  /* Export: a zip with your recordings, a ready-to-use manifest and a progress file */
+  var NOTX={'Non-words':1,'Unrestricted sentences':1};
+  $('export').addEventListener('click',function(){
+    var d=new Date().toISOString(),day=d.slice(0,10),n=0;
+    Object.keys(blobs).forEach(function(k){n+=blobs[k].length});
+    if(!n){status('Record at least one take first. There are no recordings to export yet.');return}
+    if(!dl){status('Saving files isn’t available in this view. Try opening the page in a browser.');return}
+    $('export').disabled=true;status('Preparing your files… '+n+' recording'+(n===1?'':'s')+'. This can take a moment.');
+    var who='speakeasy_'+Math.random().toString(36).slice(2,8),jobs=[],idxs=Object.keys(blobs).map(Number).sort(function(a,b){return a-b});
+    idxs.forEach(function(i){blobs[i].forEach(function(bl,t){
+      jobs.push(toWav16k(bl).then(function(w){return{i:i,take:t+1,wav:w}}));
+    })});
+    Promise.all(jobs).then(function(items){
+      var files=[],csv=['file_name,prompt_number,section,category,take,text,duration_sec,sample_rate,has_transcript'],man=[],prog=[];
+      items.forEach(function(it){
+        var g=G[C[it.i]],sec=g.sec||'Restricted sentences',fn='audio/p'+pad(it.i+1,3)+'_t'+it.take+'.wav',hasT=!NOTX[sec];
+        files.push({name:'speakeasy-export/'+fn,data:it.wav.bytes});
+        csv.push([fn,it.i+1,sec,g.n,it.take,S[it.i],it.wav.secs.toFixed(2),16000,hasT?'yes':'no'].map(csvCell).join(','));
+        if(hasT&&cleanText(S[it.i]))man.push(JSON.stringify({path:'audio/p'+pad(it.i+1,3)+'_t'+it.take+'.wav',text:cleanText(S[it.i]),speaker:who,source:'speakeasy',control:false,severity:''}));
+        prog.push({prompt:it.i,take:it.take,file:fn});
+      });
+      var progress=JSON.stringify({app:'speakeasy',version:3,exportedAt:d,total:S.length,current:cur,takes:S.map(function(_,i){return takes(i)}),speaker:who,files:prog},null,2);
+      var readme='SpeakEasy export, '+day+'\n\naudio/            your recordings, 16 kHz mono WAV, one file per take (pNNN = prompt number, tN = take)\nmetadata.csv      one row per recording. has_transcript is "no" for free-speech and sound prompts, where the text is not what was said\nmanifest.jsonl    rows in the format of your manifests/train.jsonl (path, text, speaker, source, control, severity). Only recordings with a known transcript. Paths are relative to this folder.\nprogress.json     lets you pick up later: open SpeakEasy, tap Import data and choose this zip\n\nTo train: copy manifest.jsonl rows into your train.jsonl (join the paths with the folder you put audio/ in) and train as usual.\n';
+      files.unshift({name:'speakeasy-export/README.txt',data:utf8(readme)},{name:'speakeasy-export/progress.json',data:utf8(progress)},{name:'speakeasy-export/metadata.csv',data:utf8(csv.join('\n')+'\n')},{name:'speakeasy-export/manifest.jsonl',data:utf8(man.join('\n')+(man.length?'\n':''))});
+      return dl.save({filename:'speakeasy-recordings-'+day+'.zip',data:makeZip(files)});
+    }).then(function(){status('Saved. Your zip has your recordings and a ready-to-use manifest. Use Import data to continue later.')},
+      function(e){status(e&&e.code==='declined'?'Export cancelled.':'We couldn’t save the file. Please try again.')}
+    ).then(function(){$('export').disabled=false});
+  });
+  try{if(window.claude&&claude.use){claude.use('downloads').then(function(d){dl=d;if(!d){$('export').disabled=true;status('Export isn’t available in this view.')}},function(){})}}catch(e){}
+
+  /* Import: a SpeakEasy zip (with recordings) or an older progress .json */
+  function applyProgress(d,audio){
+    if(!d||d.app!=='speakeasy'||!Array.isArray(d.takes))throw 0;
+    if(d.takes.length!==S.length){status('This file was saved with a different prompt list, so it can’t be used here.');return}
+    var n={};d.takes.forEach(function(t,i){if(i<S.length&&Number.isInteger(t)&&t>0)n[i]=Math.min(t,MAX)});
+    rec=n;on=false;clips={};blobs={};
+    var back=0;
+    if(audio&&Array.isArray(d.files)){
+      d.files.slice().sort(function(a,b){return a.take-b.take}).forEach(function(f){
+        var u=audio[String(f.file).split('/').pop()];
+        if(u&&Number.isInteger(f.prompt)&&f.prompt>=0&&f.prompt<S.length){
+          var bl=new Blob([u],{type:'audio/wav'});(blobs[f.prompt]=blobs[f.prompt]||[]).push(bl);(clips[f.prompt]=clips[f.prompt]||[]).push(URL.createObjectURL(bl));back++;
+        }
+      });
+    }
+    cur=(Number.isInteger(d.current)&&d.current>=0&&d.current<S.length)?d.current:0;
+    render();
+    status('Imported. You’ve finished '+count()+' of '+S.length+' prompts'+(back?' and '+back+' recording'+(back===1?'':'s')+' came back.':'.')+' Pick up where you left off.');
+  }
+  $('import').addEventListener('click',function(){$('file').click()});
+  $('file').addEventListener('change',function(){
+    var f=this.files&&this.files[0],inp=this;if(!f)return;
+    var bad=function(){status('That file couldn’t be read. Please choose a SpeakEasy file ending in .zip or .json.')};
+    if(/\.zip$/i.test(f.name)){
+      f.arrayBuffer().then(readZip).then(function(o){
+        if(!o['progress.json'])throw 0;
+        var audio={};Object.keys(o).forEach(function(k){if(/\.wav$/i.test(k))audio[k]=o[k]});
+        applyProgress(JSON.parse(new TextDecoder().decode(o['progress.json'])),audio);
+      }).catch(bad);
+    }else{
+      var r=new FileReader();
+      r.onload=function(){try{applyProgress(JSON.parse(r.result),null)}catch(e){bad()}};
+      r.onerror=function(){status('That file couldn’t be opened. Please try again.')};
+      r.readAsText(f);
+    }
+    inp.value='';
+  });
+
+  /* Tabs */
+  var tabs=document.querySelectorAll('.tabs a'),vT=$('view-training'),vS=$('view-test');
+  function route(){
+    var hh=location.hash.slice(1),sub=hh==='speech-to-text'?'stt':'sts',h=(hh==='test'||hh==='speech-to-speech'||hh==='speech-to-text')?'test':'training';
+    var subs=document.querySelectorAll('.subtabs a');
+    vT.hidden=h==='test';vS.hidden=h!=='test';
+    $('pane-sts').hidden=sub!=='sts';$('pane-stt').hidden=sub!=='stt';
+    subs.forEach(function(a){if(a.dataset.sub===sub)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    tabs.forEach(function(a){if(a.dataset.tab===h)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+    document.title=(h==='test'?(sub==='stt'?'Speech to text':'Speech to speech'):'Dataset Training')+' · SpeakEasy';
+    window.scrollTo(0,0);
+  }
+  window.addEventListener('hashchange',route);
+
+  /* Test your model */
+  var live=false;
+  function ts(id,t){$(id).textContent=t}
+  var dict=null,txt='',listening=false,sr=null,bad=false;
+  function show(t){$('heard').textContent=t}
+  function setL(isOn){
+    var was=listening;listening=isOn;
+    $('rec-text').textContent=isOn?'Stop':'Record';
+    if(isOn)ts('rec-status','Listening… tap Stop when you finish.');
+    else if(was&&!bad)ts('rec-status',txt?'Done. Tap Speak to hear it.':'Nothing was heard. Please try again.');
+  }
+  try{if(window.claude&&claude.use){claude.use('dictation').then(function(d){
+    dict=d;if(!d)return;
+    d.onPartial(function(e){show((txt?txt+' ':'')+e.text)});
+    d.onFinal(function(e){txt=(txt?txt+' ':'')+e.text;show(txt)});
+    d.onState(function(e){setL(e.state==='listening')});
+  },function(){})}}catch(e){}
+  function connected(){return !!(window.SE&&SE.connected)}
+  function loadModels(){
+    var sel=$('model-sel');
+    if(!connected()){
+      sel.textContent='';var o=document.createElement('option');o.value='';o.textContent='Not connected to a server';sel.appendChild(o);
+      $('test-connect').hidden=false;
+      ts('model-status','Connect to your SpeakEasy server to use your model. Paste the link your server printed below.');return;
+    }
+    $('test-connect').hidden=true;
+    SE.api('/adapters').then(function(list){
+      var keep=sel.value;sel.textContent='';
+      function opt(v,t){var o=document.createElement('option');o.value=v;o.textContent=t;sel.appendChild(o)}
+      opt('default','Standard model (no personalization)');
+      list.forEach(function(a,i){
+        var d=new Date(a.created*1000),w=a.heldout_wer!=null?', score '+Math.round(a.heldout_wer*100)+'%':'';
+        opt(a.id,a.label?(a.label+' (imported)'):('Personal model '+(list.length-i)+' ('+d.toLocaleDateString()+', '+a.phrases+' phrases'+w+')'));
+      });
+      sel.value=keep&&sel.querySelector('option[value="'+keep+'"]')?keep:(list.length?list[0].id:'default');
+      ts('model-status',list.length?'Connected. '+list.length+' personal model'+(list.length===1?'':'s')+' found. Your newest one is selected.':'Connected. No personal models yet. Import one with the buttons above, or finish a training session.');
+    }).catch(function(){ts('model-status','We couldn’t get the model list from the server.')});
+  }
+  window.SEloadModels=loadModels;
+  $('model-refresh').addEventListener('click',loadModels);
+  function uploadFrom(inp){
+    var files=inp.files;if(!files||!files.length)return;
+    if(!connected()){ts('model-status','Connect to your server first.');inp.value='';return}
+    ts('model-status','Uploading the model… this can take a minute.');
+    SE.uploadAdapter(files).then(function(r){
+      loadModels();setTimeout(function(){$('model-sel').value=r.id;ts('model-status','Loaded: '+r.label+'. It is selected above.')},600);
+    }).catch(function(e){ts('model-status',e&&e.network?'We couldn’t reach the server.':(e&&e.message)||'That upload did not work.')});
+    inp.value='';
+  }
+  $('model-up').addEventListener('click',function(){if(!connected()){ts('model-status','Connect to your server first.');return}$('model-zip').click()});
+  $('model-dir-btn').addEventListener('click',function(){if(!connected()){ts('model-status','Connect to your server first.');return}$('model-dir').click()});
+  $('model-zip').addEventListener('change',function(){uploadFrom(this)});
+  $('model-dir').addEventListener('change',function(){uploadFrom(this)});
+  var srvRec=null;
+  function serverRec(){
+    if(srvRec&&srvRec.state==='recording'){srvRec.stop();return}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      var ch=[],r=new MediaRecorder(stream);srvRec=r;
+      r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+      r.onstop=function(){
+        stream.getTracks().forEach(function(t){t.stop()});srvRec=null;
+        $('rec-text').textContent='Record';ts('rec-status','Listening to your recording…');$('rec-btn').disabled=true;
+        SE.toWav(new Blob(ch,{type:r.mimeType||'audio/webm'})).then(function(wav){
+          var f=new FormData();f.append('audio',wav,'a.wav');f.append('model',$('model-sel').value);
+          return SE.api('/transcribe',{method:'POST',body:f});
+        }).then(function(j){txt=j.text||'';show(txt);ts('rec-status',txt?'Done. Tap Speak to hear it.':'Nothing was heard. Please try again.')})
+          .catch(function(e){ts('rec-status',e&&e.network?'We couldn’t reach the server.':(e&&e.message)||'Something went wrong. Please try again.')})
+          .then(function(){$('rec-btn').disabled=false});
+      };
+      r.start();$('rec-text').textContent='Stop';ts('rec-status','Listening… tap Stop when you finish.');txt='';show('');
+    }).catch(function(){ts('rec-status','We couldn’t use the microphone. Allow microphone access in your browser, then try again.')});
+  }
+  $('rec-btn').addEventListener('click',function(){
+    if(!connected()||$('model-sel').value===''){ts('rec-status','Connect to your server first (step 1 above). Your model runs on the server.');return}
+    serverRec();
+  });
+  var voices=[];
+  function pickedVoice(){var u=$('voice').value;for(var i=0;i<voices.length;i++){if(voices[i].voiceURI===u)return voices[i]}return null}
+  function loadVoices(){
+    if(!('speechSynthesis' in window))return;
+    var all=speechSynthesis.getVoices();if(!all.length)return;
+    var en=all.filter(function(v){return /^en/i.test(v.lang)}),rest=all.filter(function(v){return !/^en/i.test(v.lang)});
+    voices=en.concat(rest);
+    var sel=$('voice'),keep=sel.value;
+    sel.textContent='';
+    var d=document.createElement('option');d.value='';d.textContent='Default voice';sel.appendChild(d);
+    voices.forEach(function(v){var o=document.createElement('option');o.value=v.voiceURI;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+    var saved=keep;try{saved=saved||localStorage.getItem('se-voice')||''}catch(e){}
+    sel.value=saved;
+  }
+  if('speechSynthesis' in window){speechSynthesis.addEventListener('voiceschanged',loadVoices);loadVoices()}
+  try{var r0=localStorage.getItem('se-rate');if(r0)$('rate').value=r0}catch(e){}
+  $('voice').addEventListener('change',function(){try{localStorage.setItem('se-voice',this.value)}catch(e){}});
+  $('rate').addEventListener('change',function(){try{localStorage.setItem('se-rate',this.value)}catch(e){}});
+  $('speak-btn').addEventListener('click',function(){
+    var t=$('heard').textContent.trim();
+    if(!t){ts('speak-status','There’s nothing to speak yet. Record something first.');return}
+    if(!('speechSynthesis' in window)){ts('speak-status','Speaking isn’t available in this browser.');return}
+    try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t),v=pickedVoice();if(v){u.voice=v;u.lang=v.lang}u.rate=parseFloat($('rate').value)||1;speechSynthesis.speak(u);ts('speak-status','Speaking… (demo voice)')}
+    catch(e){ts('speak-status','We couldn’t play the voice. Please try again.')}
+  });
+
+  render();
+  route();
+})();
+</script>
+<script>
+/* Personalize flow: talks to the SpeakEasy server */
+(function(){
+  var $=function(id){return document.getElementById(id)};
+  var MIC='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
+  var STOP='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>';
+  var S={url:'',key:'',sid:null,connected:false,cfg:null,calib:[],bank:[],queue:[],done:{},skipped:{},phase:'calibration',cur:null,retry:0,
+         busy:false,recording:false,action:'next',trained:0,lastWav:null,recorder:null,discard:false,final:null};
+  function say(id,t){$(id).textContent=t}
+  function pct(x){return x>1?'Over 100%':Math.round(x*100)+'%'}
+  function keep(){try{localStorage.setItem('se-srv',JSON.stringify({url:S.url}))}catch(e){}}
+  function saved(){try{return JSON.parse(localStorage.getItem('se-srv')||'null')}catch(e){return null}}
+
+  function api(path,opt,ms){
+    opt=opt||{};opt.headers=opt.headers||{};if(S.key)opt.headers['X-API-Key']=S.key;
+    var ac=window.AbortController?new AbortController():null,t=null;
+    if(ac){opt.signal=ac.signal;t=setTimeout(function(){ac.abort()},ms||600000)}
+    return fetch(S.url+path,opt).then(function(r){
+      if(t)clearTimeout(t);
+      if(r.ok)return r.json();
+      return r.json().catch(function(){return{}}).then(function(j){var e=new Error(typeof j.detail==='string'?j.detail:('Server said '+r.status));e.status=r.status;throw e});
+    },function(e){if(t)clearTimeout(t);var x=new Error('network');x.network=true;throw x});
+  }
+  function form(o){var f=new FormData();Object.keys(o).forEach(function(k){f.append(k,o[k])});return f}
+
+  /* ---------- connect, then always start at the start screen ---------- */
+  function connect(url,key,auto){
+    S.url=(url||'').replace(/\/+$/,'');S.key=key||'';
+    if(!auto){say('srv-status','Connecting…');say('tc-status','Connecting…')}
+    return api('/health').then(function(){return api('/phrases')}).then(function(p){
+      S.cfg=p.config;S.calib=p.calibration;S.bank=p.bank;S.baseline=p.baseline;S.connected=true;
+      keep();say('srv-status','Connected.');say('tc-status','Connected.');showStart();
+    }).catch(function(e){
+      S.connected=false;if(auto)return;
+      var m=e.status===401?'The access key is missing or wrong.':(e.network?'We couldn’t reach that server. Check the address and that the server is running.':('Something went wrong: '+e.message));
+      say('srv-status',m);say('tc-status',m);
+    });
+  }
+  window.SE={get connected(){return !!S.connected},api:api,toWav:function(b){return toWav(b)},connect:connect,uploadAdapter:uploadAdapter};
+  $('srv-go').addEventListener('click',function(){connect($('srv-url').value.trim(),$('srv-key').value,false)});
+  $('tc-go').addEventListener('click',function(){connect($('tc-url').value.trim(),$('tc-key').value,false)});
+  var sv0=saved();if(sv0&&sv0.url){$('srv-url').value=sv0.url;$('tc-url').value=sv0.url}
+  if(/^https?:/.test(location.protocol)){connect(sv0&&sv0.url||'','',true)}   // the page served by your server connects by itself
+
+  /* upload a model: a .zip, or a folder / loose files (zipped here first) */
+  function uploadAdapter(list){
+    var files=Array.prototype.slice.call(list||[]);
+    if(!files.length)return Promise.reject(new Error('Nothing was chosen.'));
+    var zip=files.length===1&&/\.zip$/i.test(files[0].name)?files[0]:null,label,p;
+    if(zip){label=zip.name.replace(/\.zip$/i,'');p=Promise.resolve(zip)}
+    else{
+      var w=files.filter(function(f){return /(^|\/)adapter_model\.safetensors$/.test(f.webkitRelativePath||f.name)})[0];
+      var c=files.filter(function(f){return /(^|\/)adapter_config\.json$/.test(f.webkitRelativePath||f.name)})[0];
+      if(!w)return Promise.reject(new Error('I could not find adapter_model.safetensors in what you chose. Choose the personal_adapter folder or its zip.'));
+      label=(w.webkitRelativePath||'').split('/').slice(-2,-1)[0]||'imported model';
+      p=Promise.all([w.arrayBuffer(),c?c.arrayBuffer():Promise.resolve(new ArrayBuffer(2))]).then(function(r){
+        return window.SEzip([{name:'personal_adapter/adapter_model.safetensors',data:new Uint8Array(r[0])},{name:'personal_adapter/adapter_config.json',data:new Uint8Array(r[1])}]);
+      });
+    }
+    return p.then(function(blob){var fd=new FormData();fd.append('file',blob,'model.zip');fd.append('name',label);return api('/adapters/upload',{method:'POST',body:fd},900000)});
+  }
+
+  function showStart(){
+    S.sid=null;if(S.recording)stopRec(true);
+    $('trainer').hidden=true;$('pflow').hidden=false;$('pf-main').hidden=true;$('pf-final').hidden=true;$('pf-start').hidden=false;$('pf-banner').hidden=true;
+    say('pf-sub','Choose where to start.');say('pf-status','');
+    if(window.SEloadModels)window.SEloadModels();
+    api('/sessions').then(fillSaved).catch(function(){fillSaved([])});
+  }
+  function fillSaved(list){
+    var sel=$('pf-saved');sel.textContent='';
+    if(!list.length){var o=document.createElement('option');o.value='';o.textContent='No saved sessions or models yet';sel.appendChild(o);$('pf-continue').disabled=true;return}
+    $('pf-continue').disabled=false;
+    list.forEach(function(s){
+      var d=new Date(s.created*1000),o=document.createElement('option');o.value=s.id;
+      o.textContent=(s.label||'Session')+' · '+d.toLocaleDateString()+' · '+s.phrases+' phrase'+(s.phrases===1?'':'s')+' done'+(s.phase==='calibration'?' (calibration)':'')+(s.uploaded?' · imported':'');
+      sel.appendChild(o);
+    });
+  }
+  function begin(s,fresh){
+    S.sid=s.id;S.phase=s.phase==='done'?'training':s.phase;S.final=null;S.queue=s.queue||[];S.done={};S.skipped={};S.trained=0;S.nAtt=(s.attempts||[]).length;
+    (s.attempts||[]).forEach(function(a){if(a.retry===0){S.done[a.phrase_id]=true;if(a.phase==='training')S.trained++}});
+    $('pf-start').hidden=true;$('pf-final').hidden=true;$('pf-main').hidden=false;
+    say('pf-status','');
+    var n=Object.keys(S.done).length,b=$('pf-banner');
+    if(fresh||!n){b.hidden=true}else{b.textContent='Continuing '+(s.label?'“'+s.label+'”':'your session')+'. You have done '+n+' phrase'+(n===1?'':'s')+'. Your next phrase is below, and the model keeps learning from where it left off.';b.hidden=false}
+    say('pf-sub',S.phase==='calibration'?'Step 1: calibration. '+S.calib.length+' sentences so we can see where you are starting. After that you can keep adding recordings with the phrase bank.':'Say each phrase out loud. The model learns from every recording.');
+    nextPhrase();
+  }
+  function fail(e){say('pf-status',e&&e.network?'We couldn’t reach the server.':(e&&e.message)||'Something went wrong.')}
+  $('pf-new').addEventListener('click',function(){
+    say('pf-status','Starting…');
+    api('/session',{method:'POST'}).then(function(n){return api('/session/'+n.session_id)}).then(function(s){begin(s,true)}).catch(fail);
+  });
+  $('pf-continue').addEventListener('click',function(){
+    var id=$('pf-saved').value;if(!id)return;say('pf-status','Opening…');
+    api('/session/'+id).then(function(s){begin(s,false)}).catch(fail);
+  });
+  function importFrom(inp){
+    var files=inp.files;if(!files||!files.length)return;
+    say('pf-status','Importing the model… this can take a minute.');
+    uploadAdapter(files).then(function(r){return api('/session/'+r.id)}).then(function(s){begin(s,false)}).catch(fail);
+    inp.value='';
+  }
+  $('pf-imp-zip').addEventListener('click',function(){$('pf-zip-in').click()});
+  $('pf-imp-dir').addEventListener('click',function(){$('pf-dir-in').click()});
+  $('pf-zip-in').addEventListener('change',function(){importFrom(this)});
+  $('pf-dir-in').addEventListener('change',function(){importFrom(this)});
+  $('pf-restart').addEventListener('click',function(){if(!S.busy)showStart()});
+  $('pf-more').addEventListener('click',function(){
+    S.phase='training';$('pf-final').hidden=true;$('pf-main').hidden=false;say('pf-status','');nextPhrase();
+  });
+  $('pf-leave').addEventListener('click',function(){
+    if(S.recording)stopRec(true);
+    $('pflow').hidden=true;$('trainer').hidden=false;say('srv-status','You are in practice mode. Tap Connect to use your server again.');$('trainer').focus();
+  });
+  /* ---------- phrases ---------- */
+  function notDone(p){return !S.done[p.id]&&!S.skipped[p.id]}
+  function find(list){for(var i=0;i<list.length;i++)if(notDone(list[i]))return list[i];return null}
+  function nextPhrase(){
+    if(S.phase==='calibration'){
+      var c=find(S.calib);
+      if(c){show(c,'calibration');return}
+      return finishCalibration();
+    }
+    var p=find(S.queue)||find(S.bank);
+    if(!p){say('pf-status','You have been through every phrase. Tap “Finish and build my model”.');$('pf-mic').disabled=true;return}
+    show(p,'training');
+  }
+  function finishCalibration(){
+    say('pf-status','Checking your calibration…');$('pf-mic').disabled=true;$('pf-next').hidden=true;$('pf-skip').hidden=true;
+    return api('/calibration/finish',{method:'POST',body:form({session_id:S.sid})}).then(function(r){
+      S.phase='training';
+      var t='Calibration done. Your average WER on '+r.n+' phrases was '+pct(r.mean_wer)+'.';
+      if(r.baseline_mean!=null)t+=' For comparison, the standard model averages '+pct(r.baseline_mean)+' on the reference recordings'+(r.percentile!=null?' and about '+pct(r.percentile)+' of those recordings scored as well as or better than you':'')+'.';
+      var b=$('pf-banner');b.textContent=t;b.hidden=false;
+      say('pf-sub','Step 2: training. Say each phrase out loud. The model learns from every recording.');say('pf-status','');
+      nextPhrase();
+    }).catch(function(e){say('pf-status',e.message==='network'?'We couldn’t reach the server. Tap Skip this phrase to try again.':e.message)});
+  }
+  function show(p,phase){
+    S.cur=p;S.curPhase=phase;S.retry=0;S.action='next';S.lastWav=null;
+    say('pf-text',p.text);say('pf-why',p.why?('Added because: '+p.why):'');
+    say('pf-kind',phase==='calibration'?'Calibration':(p.id.charAt(0)==='v'?'Extra practice':(p.group==='aligned'?'Word or short phrase':'Everyday phrase')));
+    $('pf-result').hidden=true;$('pf-next').hidden=true;$('pf-skip').hidden=false;
+    var total=phase==='calibration'?S.calib.length:(S.bank.length+S.queue.length);
+    var n=phase==='calibration'?Object.keys(S.done).filter(function(k){return k.charAt(0)==='c'}).length:S.trained;
+    say('pf-pos',(phase==='calibration'?'Calibration phrase ':'Phrase ')+(n+1));
+    say('pf-count',n+' of '+total+' done');
+    $('pf-fill').style.width=Math.min(100,n/total*100)+'%';
+    undoBtn();ready();
+  }
+  function undoBtn(){var u=$('pf-undo');u.hidden=!(S.nAtt>0);u.disabled=!!(S.busy||S.recording)}
+  function ready(){
+    var m=$('pf-mic');m.innerHTML=MIC;m.className='mic';m.disabled=false;m.setAttribute('aria-label','Record');
+    say('pf-mic-label',S.retry?'Tap to say it again':'Tap to record, then tap again to stop');
+  }
+  $('pf-hear').addEventListener('click',function(){
+    if(!S.cur||!('speechSynthesis' in window)){say('pf-status','Listening to the phrase isn’t available in this browser.');return}
+    try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(S.cur.text);u.rate=0.9;speechSynthesis.speak(u)}catch(e){}
+  });
+  $('pf-skip').addEventListener('click',function(){
+    if(S.busy||!S.cur)return;if(S.recording)stopRec(true);
+    S.skipped[S.cur.id]=true;nextPhrase();
+  });
+
+  /* ---------- recording ---------- */
+  $('pf-mic').addEventListener('click',function(){
+    if(S.busy)return;
+    if(S.recording){stopRec(false);return}
+    startRec();
+  });
+  function startRec(){
+    if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder)){say('pf-mic-label','Recording isn’t supported in this browser.');return}
+    try{speechSynthesis.cancel()}catch(e){}
+    navigator.mediaDevices.getUserMedia({audio:true}).then(function(stream){
+      var ch=[],r=new MediaRecorder(stream),ac=null,timer=null;
+      S.recorder=r;S.discard=false;
+      r.ondataavailable=function(e){if(e.data&&e.data.size)ch.push(e.data)};
+      r.onstop=function(){
+        clearInterval(timer);if(ac)try{ac.close()}catch(e){}
+        stream.getTracks().forEach(function(t){t.stop()});
+        S.recording=false;S.recorder=null;
+        if(S.discard||!ch.length){ready();return}
+        send(new Blob(ch,{type:r.mimeType||'audio/webm'}));
+      };
+      r.start();S.recording=true;undoBtn();
+      var m=$('pf-mic');m.innerHTML=STOP;m.className='mic on';m.setAttribute('aria-label','Stop recording');
+      say('pf-mic-label','Recording… tap to stop');
+      $('pf-skip').hidden=true;
+      var t0=Date.now();
+      if($('pf-auto').checked&&(window.AudioContext||window.webkitAudioContext)){   // optional: stop after a long pause
+        ac=new (window.AudioContext||window.webkitAudioContext)();var an=ac.createAnalyser();an.fftSize=1024;
+        ac.createMediaStreamSource(stream).connect(an);var buf=new Float32Array(an.fftSize),spoke=false,quiet=Date.now();
+        timer=setInterval(function(){
+          an.getFloatTimeDomainData(buf);var s=0;for(var i=0;i<buf.length;i++)s+=buf[i]*buf[i];var rms=Math.sqrt(s/buf.length);
+          if(rms>0.02){spoke=true;quiet=Date.now()}
+          if((spoke&&Date.now()-quiet>3000)||Date.now()-t0>30000){if(r.state==='recording')r.stop()}
+        },150);
+      }
+    }).catch(function(){say('pf-mic-label','We couldn’t use the microphone. Allow microphone access in your browser, then try again.')});
+  }
+  function stopRec(discard){var r=S.recorder;S.discard=!!discard;if(r&&r.state==='recording')r.stop()}
+
+  /* any recording -> 16 kHz mono 16-bit WAV */
+  function toWav(blob){
+    return blob.arrayBuffer().then(function(ab){
+      var AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();
+      return new Promise(function(res,rej){ctx.decodeAudioData(ab,res,rej)}).then(function(buf){
+        try{ctx.close()}catch(e){}
+        var n=Math.max(1,Math.ceil(buf.duration*16000)),off=new OfflineAudioContext(1,n,16000),src=off.createBufferSource();
+        src.buffer=buf;src.connect(off.destination);src.start();
+        return off.startRendering();
+      });
+    }).then(function(out){
+      var d=out.getChannelData(0),b=new ArrayBuffer(44+d.length*2),v=new DataView(b);
+      function w(o,s){for(var i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))}
+      w(0,'RIFF');v.setUint32(4,36+d.length*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+      v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,d.length*2,true);
+      for(var i=0;i<d.length;i++){var s=Math.max(-1,Math.min(1,d[i]));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}
+      return new Blob([b],{type:'audio/wav'});
+    });
+  }
+
+  /* ---------- send + show result ---------- */
+  function busy(on,label){
+    S.busy=on;var ub=$('pf-undo');if(ub)ub.disabled=on;var m=$('pf-mic');m.disabled=on;m.className='mic'+(on?' busy':'');
+    if(on){m.innerHTML=MIC;say('pf-mic-label',label)}
+  }
+  function send(blob){
+    busy(true,'Checking your recording…');
+    toWav(blob).then(function(wav){S.lastWav=wav;return upload()},function(){busy(false);ready();say('pf-status','We couldn’t read that recording. Please try again.')});
+  }
+  function upload(){
+    var p=S.cur;
+    return api('/attempt',{method:'POST',body:form({session_id:S.sid,phrase_id:p.id,phrase:p.text,phase:S.curPhase,retry:S.retry,audio:S.lastWav})}).then(function(r){
+      busy(false);say('pf-status','');result(r);
+    }).catch(function(e){
+      busy(false);ready();
+      if(e.network){say('pf-status','We couldn’t reach the server. Check your connection, then tap the microphone to record again.')}
+      else say('pf-status',e.message);
+    });
+  }
+  function result(r){
+    var p=S.cur;
+    S.nAtt=(S.nAtt||0)+1;undoBtn();
+    if(S.retry===0){S.done[p.id]=true;if(S.curPhase==='training')S.trained++}
+    if(r.new_phrases&&r.new_phrases.length)S.queue=S.queue.concat(r.new_phrases);
+    $('pf-heard').textContent=r.transcript||'(nothing)';
+    say('pf-wer',pct(r.wer));
+    $('pf-wer-bar').style.width=Math.min(100,r.wer*100)+'%';
+    say('pf-verdict',r.wer<=0.15?'A good match':(r.wer<=0.5?'Partly understood':'Hard for the model'));
+    var n=[];
+    if(S.curPhase==='calibration')n.push('Thank you. This helps us see where you are starting.');
+    if(r.heldout)n.push('This one is only a check, so the model does not learn from it.');
+    if(r.rolled_back)n.push('The last update made this phrase worse, so it was undone.');
+    if(r.updated)n.push('The model just learned from your recording.');
+    if(r.action==='retry')n.push('Please say the phrase again.');
+    if(r.new_phrases&&r.new_phrases.length)n.push('Added '+r.new_phrases.length+' similar phrases to practice.');
+    if(r.diluted_removed)n.push('Set aside '+r.diluted_removed+' conflicting examples from the standard data.');
+    if(!r.updated&&!r.heldout&&S.curPhase==='training'&&r.wer<=0.15)n.push('Nice work.');
+    say('pf-note',n.join(' '));
+    $('pf-result').hidden=false;
+    S.action=r.action;
+    var nb=$('pf-next');nb.hidden=false;nb.textContent=r.action==='retry'?'Say it again':'Next phrase';$('pf-skip').hidden=true;
+    $('pf-mic').disabled=true;say('pf-mic-label','');
+    nb.focus();
+    var total=S.curPhase==='calibration'?S.calib.length:(S.bank.length+S.queue.length);
+    var done=S.curPhase==='calibration'?Object.keys(S.done).filter(function(k){return k.charAt(0)==='c'}).length:S.trained;
+    say('pf-count',done+' of '+total+' done');$('pf-fill').style.width=Math.min(100,done/total*100)+'%';
+  }
+  function findPhrase(id){var L=[S.calib,S.queue,S.bank];for(var i=0;i<L.length;i++)for(var j=0;j<L[i].length;j++)if(L[i][j].id===id)return L[i][j];return null}
+  $('pf-undo').addEventListener('click',function(){
+    if(S.busy||S.recording||!S.nAtt)return;
+    busy(true,'Undoing…');
+    api('/undo',{method:'POST',body:form({session_id:S.sid})}).then(function(r){
+      busy(false);
+      S.nAtt=r.remaining;
+      if(r.session_phase==='calibration'){S.phase='calibration';$('pf-banner').hidden=true}
+      if(r.retry===0){delete S.done[r.phrase_id];if(r.phase==='training'&&S.trained>0)S.trained--}
+      delete S.skipped[r.phrase_id];
+      if(r.removed_queue&&r.removed_queue.length)S.queue=S.queue.filter(function(q){return r.removed_queue.indexOf(q.id)<0});
+      var p=findPhrase(r.phrase_id);
+      if(!p){nextPhrase();return}
+      show(p,r.phase);
+      if(r.retry>0){S.retry=r.retry;ready()}
+      say('pf-status','Undone. Record “'+r.phrase+'” again when you are ready.'+(r.model_restored?' The model update from that recording was taken back too.':''));
+    }).catch(function(e){busy(false);undoBtn();say('pf-status',e.network?'We couldn’t reach the server.':e.message)});
+  });
+  $('pf-next').addEventListener('click',function(){
+    if(S.action==='retry'){
+      S.retry++;$('pf-result').hidden=true;$('pf-next').hidden=true;$('pf-skip').hidden=false;ready();$('pf-mic').focus();
+    }else{nextPhrase();var m=$('pf-mic');if(!m.disabled)m.focus()}
+  });
+
+  /* ---------- finish ---------- */
+  $('pf-finish').addEventListener('click',function(){
+    if(S.busy||S.recording)return;
+    busy(true,'');say('pf-status','Building your personalized model. This can take a few minutes. Please keep this page open.');
+    $('pf-finish').disabled=true;
+    api('/finalize',{method:'POST',body:form({session_id:S.sid})}).then(function(f){
+      busy(false);$('pf-finish').disabled=false;S.final=f;S.phase='done';say('pf-status','');showFinal(f);
+    }).catch(function(e){
+      busy(false);ready();$('pf-finish').disabled=false;say('pf-status',e.network?'We couldn’t reach the server.':e.message);
+    });
+  });
+  function li(t){var x=document.createElement('li');x.textContent=t;$('pf-final-list').appendChild(x)}
+  function showFinal(f){
+    $('pf-main').hidden=true;$('pf-banner').hidden=true;$('pf-final').hidden=false;$('pf-final-list').textContent='';
+    if(f.heldout_phrases>0)li('On '+f.heldout_phrases+' phrase'+(f.heldout_phrases===1?'':'s')+' the model never learned from, the average WER went from '+pct(f.default_wer)+' (standard model) to '+pct(f.personalized_wer)+' (your model). This is your overall WER.');
+    else li('No check phrases were reached, so there is no overall WER yet. Do more phrases and build again.');
+    if(f.practiced_phrases&&f.practiced_default_wer!=null)li('On the '+f.practiced_phrases+' phrases you practiced, the average WER went from '+pct(f.practiced_default_wer)+' to '+pct(f.practiced_personalized_wer)+'. The model learned from these, so this number looks better than it will in real use.');
+    if(f.reverted_to_previous)li('The last training pass made the check phrases worse, so your earlier version was kept.');
+    if(f.adapter_dir)li('Your personal adapter is saved on the server at '+f.adapter_dir+'.');
+    $('pf-final').focus&&$('pf-final').setAttribute('tabindex','-1');$('pf-final').focus();
+  }
+})();
+
+</script>
+</body>
+</html>

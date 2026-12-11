@@ -1,0 +1,3308 @@
+{
+ "version": 1,
+ "aligned_source": "generated vocabulary",
+ "calibration": [
+  {
+   "text": "The yellow bus stopped quickly beside the old brick library.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c01"
+  },
+  {
+   "text": "Three small birds were sitting on the fence this morning.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c02"
+  },
+  {
+   "text": "We watched the rain fall on the garden for most of the afternoon.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c03"
+  },
+  {
+   "text": "Thank you for your patience, and please have a good evening.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c04"
+  },
+  {
+   "text": "The train to the city leaves at a quarter past nine.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c05"
+  },
+  {
+   "text": "A bright red kite floated high above the quiet harbor.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c06"
+  },
+  {
+   "text": "Most people prefer to walk along the river when the weather is warm.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c07"
+  },
+  {
+   "text": "The teacher asked everyone to take out a pencil and a sheet of paper.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c08"
+  },
+  {
+   "text": "Why did the meeting move to a different room at the last minute?",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c09"
+  },
+  {
+   "text": "She quickly packed a small bag and walked down the long hallway.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c10"
+  },
+  {
+   "text": "There were thirty-five new messages waiting when I checked this morning.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c11"
+  },
+  {
+   "text": "The mountain road was closed because of heavy snow and fog.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c12"
+  },
+  {
+   "text": "Could you please tell me how far it is to the nearest station?",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c13"
+  },
+  {
+   "text": "Both of the brothers thought the game would be over by noon.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c14"
+  },
+  {
+   "text": "A cool breeze moved through the open window and shook the thin curtains.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c15"
+  },
+  {
+   "text": "I usually check the news before I start working on anything else.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c16"
+  },
+  {
+   "text": "The museum opens at ten, but the garden is open all day.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c17"
+  },
+  {
+   "text": "Everything will look better after a good night of sleep.",
+   "group": "calibration",
+   "kind": "General / phonetically varied",
+   "id": "c18"
+  },
+  {
+   "text": "Please open my notes and scroll down to the last page.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c19"
+  },
+  {
+   "text": "I need to finish reading this article before the meeting tomorrow.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c20"
+  },
+  {
+   "text": "Can you send an email to my professor and ask for an extension?",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c21"
+  },
+  {
+   "text": "Add a reminder that the assignment is due on Friday at noon.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c22"
+  },
+  {
+   "text": "The results from the experiment look different from what we expected.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c23"
+  },
+  {
+   "text": "Please save this file and create a backup copy in the shared folder.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c24"
+  },
+  {
+   "text": "I would like to run the analysis again with a larger data set.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c25"
+  },
+  {
+   "text": "Scroll up to the table and zoom in on the second column.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c26"
+  },
+  {
+   "text": "Let's schedule a call with the group for early next week.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c27"
+  },
+  {
+   "text": "I think the code has a small error somewhere near the beginning.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c28"
+  },
+  {
+   "text": "Please open the next paper and highlight the abstract.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c29"
+  },
+  {
+   "text": "Make a note to check the references before I submit the draft.",
+   "group": "calibration",
+   "kind": "Study / research",
+   "id": "c30"
+  },
+  {
+   "text": "I did not say that, so please let me try again.",
+   "group": "calibration",
+   "kind": "Communication repair",
+   "id": "c31"
+  },
+  {
+   "text": "Please wait until I finish the whole sentence before you answer.",
+   "group": "calibration",
+   "kind": "Communication repair",
+   "id": "c32"
+  },
+  {
+   "text": "I need you to read the letters back to me one at a time.",
+   "group": "calibration",
+   "kind": "Communication repair",
+   "id": "c33"
+  },
+  {
+   "text": "That was close, but the last word was wrong.",
+   "group": "calibration",
+   "kind": "Communication repair",
+   "id": "c34"
+  },
+  {
+   "text": "Ask me one question at a time so I can answer yes or no.",
+   "group": "calibration",
+   "kind": "Communication repair",
+   "id": "c35"
+  },
+  {
+   "text": "Please turn me onto my left side and fix the pillow behind my back.",
+   "group": "calibration",
+   "kind": "Care / positioning",
+   "id": "c36"
+  },
+  {
+   "text": "My right arm is hanging off the edge of the bed.",
+   "group": "calibration",
+   "kind": "Care / positioning",
+   "id": "c37"
+  },
+  {
+   "text": "Please put a blanket over my feet before you leave the room.",
+   "group": "calibration",
+   "kind": "Care / positioning",
+   "id": "c38"
+  },
+  {
+   "text": "Raise the head of the bed about halfway and then stop.",
+   "group": "calibration",
+   "kind": "Care / positioning",
+   "id": "c39"
+  },
+  {
+   "text": "Please check the tubing on my ventilator because it sounds different.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c40"
+  },
+  {
+   "text": "I have had a headache since this morning and it is getting worse.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c41"
+  },
+  {
+   "text": "Tell the doctor that my chest feels tight when I breathe in.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c42"
+  },
+  {
+   "text": "It's time for my afternoon medicine, so please bring a small cup of water.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c43"
+  },
+  {
+   "text": "Please call the nurse because I need suction right away.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c44"
+  },
+  {
+   "text": "My throat feels dry and scratchy, and I think I might be getting sick.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c45"
+  },
+  {
+   "text": "Write down that the pain started around three o'clock yesterday.",
+   "group": "calibration",
+   "kind": "Medical / equipment",
+   "id": "c46"
+  },
+  {
+   "text": "Please open the curtains so the sunshine comes into the room.",
+   "group": "calibration",
+   "kind": "Environment / devices",
+   "id": "c47"
+  },
+  {
+   "text": "The fan is blowing straight at my face, so please turn it away.",
+   "group": "calibration",
+   "kind": "Environment / devices",
+   "id": "c48"
+  },
+  {
+   "text": "Put my laptop on the table where I can see the screen.",
+   "group": "calibration",
+   "kind": "Environment / devices",
+   "id": "c49"
+  },
+  {
+   "text": "Hey Siri, set a timer for fifteen minutes.",
+   "group": "calibration",
+   "kind": "Environment / devices",
+   "id": "c50"
+  }
+ ],
+ "bank": [
+  {
+   "text": "zero",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0001"
+  },
+  {
+   "text": "I would like a sandwich for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0002"
+  },
+  {
+   "text": "yes",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0003"
+  },
+  {
+   "text": "Yes, that is exactly what I meant.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0004"
+  },
+  {
+   "text": "alpha",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0005"
+  },
+  {
+   "text": "The movie begins on Monday morning.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0006"
+  },
+  {
+   "text": "command",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0007"
+  },
+  {
+   "text": "Please invite my friend this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0008"
+  },
+  {
+   "text": "the",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0009"
+  },
+  {
+   "text": "The appointment is at noon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0010"
+  },
+  {
+   "text": "eight eight",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0011"
+  },
+  {
+   "text": "Please remind me about the visit on Saturday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0012"
+  },
+  {
+   "text": "select down",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0013"
+  },
+  {
+   "text": "Please remind me about the visit on Friday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0014"
+  },
+  {
+   "text": "victor hotel",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0015"
+  },
+  {
+   "text": "Please remind me about the visit on Tuesday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0016"
+  },
+  {
+   "text": "were so by",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0017"
+  },
+  {
+   "text": "The class starts in the morning.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0018"
+  },
+  {
+   "text": "one",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0019"
+  },
+  {
+   "text": "Let us listen to the radio together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0020"
+  },
+  {
+   "text": "no",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0021"
+  },
+  {
+   "text": "The package arrives at half past four.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0022"
+  },
+  {
+   "text": "bravo",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0023"
+  },
+  {
+   "text": "Please send a message to my father this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0024"
+  },
+  {
+   "text": "delete",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0025"
+  },
+  {
+   "text": "I would love to watch a movie this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0026"
+  },
+  {
+   "text": "of",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0027"
+  },
+  {
+   "text": "Please open the lamp.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0028"
+  },
+  {
+   "text": "eight four",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0029"
+  },
+  {
+   "text": "Is anyone home?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0030"
+  },
+  {
+   "text": "select up",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0031"
+  },
+  {
+   "text": "Please give me the door.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0032"
+  },
+  {
+   "text": "papa india",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0033"
+  },
+  {
+   "text": "The appointment is in the morning.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0034"
+  },
+  {
+   "text": "all into",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0035"
+  },
+  {
+   "text": "I would love to read a book this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0036"
+  },
+  {
+   "text": "two",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0037"
+  },
+  {
+   "text": "Please take me to the grocery store now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0038"
+  },
+  {
+   "text": "up",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0039"
+  },
+  {
+   "text": "Please visit my coach this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0040"
+  },
+  {
+   "text": "charlie",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0041"
+  },
+  {
+   "text": "Please ask my son this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0042"
+  },
+  {
+   "text": "enter",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0043"
+  },
+  {
+   "text": "Could I have a bowl of soup, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0044"
+  },
+  {
+   "text": "and",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0045"
+  },
+  {
+   "text": "I would like a slice of cake for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0046"
+  },
+  {
+   "text": "eight six",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0047"
+  },
+  {
+   "text": "I cannot find the blue blanket anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0048"
+  },
+  {
+   "text": "select right",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0049"
+  },
+  {
+   "text": "The class starts at half past four.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0050"
+  },
+  {
+   "text": "alpha oscar",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0051"
+  },
+  {
+   "text": "Will it be sunny this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0052"
+  },
+  {
+   "text": "them and their",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0053"
+  },
+  {
+   "text": "Please invite my brother this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0054"
+  },
+  {
+   "text": "three",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0055"
+  },
+  {
+   "text": "I want to go to the park after lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0056"
+  },
+  {
+   "text": "down",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0057"
+  },
+  {
+   "text": "Please invite my daughter this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0058"
+  },
+  {
+   "text": "delta",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0059"
+  },
+  {
+   "text": "Could I have a slice of cake, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0060"
+  },
+  {
+   "text": "escape",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0061"
+  },
+  {
+   "text": "Let us paint a picture together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0062"
+  },
+  {
+   "text": "to",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0063"
+  },
+  {
+   "text": "Please text my sister this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0064"
+  },
+  {
+   "text": "five three",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0065"
+  },
+  {
+   "text": "Is anyone waiting in the garden?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0066"
+  },
+  {
+   "text": "select golf",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0067"
+  },
+  {
+   "text": "Please text my mother this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0068"
+  },
+  {
+   "text": "zulu charlie",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0069"
+  },
+  {
+   "text": "I feel hungry right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0070"
+  },
+  {
+   "text": "in which",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0071"
+  },
+  {
+   "text": "Please text my brother this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0072"
+  },
+  {
+   "text": "four",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0073"
+  },
+  {
+   "text": "I have an appointment on Thursday afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0074"
+  },
+  {
+   "text": "left",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0075"
+  },
+  {
+   "text": "Please call the doctor this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0076"
+  },
+  {
+   "text": "echo",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0077"
+  },
+  {
+   "text": "I feel ready to go right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0078"
+  },
+  {
+   "text": "help",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0079"
+  },
+  {
+   "text": "Please set an alarm for seven.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0080"
+  },
+  {
+   "text": "in",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0081"
+  },
+  {
+   "text": "Dinner is after dinner.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0082"
+  },
+  {
+   "text": "five zero",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0083"
+  },
+  {
+   "text": "Please play my favorite song.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0084"
+  },
+  {
+   "text": "select four",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0085"
+  },
+  {
+   "text": "Is anyone waiting in the porch?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0086"
+  },
+  {
+   "text": "x-ray quebec",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0087"
+  },
+  {
+   "text": "Please call my daughter this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0088"
+  },
+  {
+   "text": "from his",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0089"
+  },
+  {
+   "text": "Please call my friend this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0090"
+  },
+  {
+   "text": "five",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0091"
+  },
+  {
+   "text": "Please put the remote where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0092"
+  },
+  {
+   "text": "right",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0093"
+  },
+  {
+   "text": "I cannot find my charger anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0094"
+  },
+  {
+   "text": "foxtrot",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0095"
+  },
+  {
+   "text": "Please text my father this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0096"
+  },
+  {
+   "text": "insert",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0097"
+  },
+  {
+   "text": "The appointment is next Thursday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0098"
+  },
+  {
+   "text": "is",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0099"
+  },
+  {
+   "text": "I would love to bake some bread this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0100"
+  },
+  {
+   "text": "four zero",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0101"
+  },
+  {
+   "text": "Will it be snowy this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0102"
+  },
+  {
+   "text": "select forward",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0103"
+  },
+  {
+   "text": "The coffee is too hot to drink.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0104"
+  },
+  {
+   "text": "romeo charlie",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0105"
+  },
+  {
+   "text": "Please put my glasses where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0106"
+  },
+  {
+   "text": "their an it",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0107"
+  },
+  {
+   "text": "I cannot find the remote anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0108"
+  },
+  {
+   "text": "six",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0109"
+  },
+  {
+   "text": "Please keep the door open.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0110"
+  },
+  {
+   "text": "forward",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0111"
+  },
+  {
+   "text": "Please put the blue blanket where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0112"
+  },
+  {
+   "text": "golf",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0113"
+  },
+  {
+   "text": "Please take me to the porch now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0114"
+  },
+  {
+   "text": "return",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0115"
+  },
+  {
+   "text": "I want to go to the grocery store after lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0116"
+  },
+  {
+   "text": "you",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0117"
+  },
+  {
+   "text": "What is for dinner tonight?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0118"
+  },
+  {
+   "text": "seven one",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0119"
+  },
+  {
+   "text": "Please visit the doctor this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0120"
+  },
+  {
+   "text": "go left",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0121"
+  },
+  {
+   "text": "It is very hot outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0122"
+  },
+  {
+   "text": "victor quebec",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0123"
+  },
+  {
+   "text": "The visit is at half past four.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0124"
+  },
+  {
+   "text": "all to",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0125"
+  },
+  {
+   "text": "I would like some toast for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0126"
+  },
+  {
+   "text": "seven",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0127"
+  },
+  {
+   "text": "Can we go outside for a while?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0128"
+  },
+  {
+   "text": "back",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0129"
+  },
+  {
+   "text": "Could I have scrambled eggs, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0130"
+  },
+  {
+   "text": "hotel",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0131"
+  },
+  {
+   "text": "Please close my phone.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0132"
+  },
+  {
+   "text": "shift",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0133"
+  },
+  {
+   "text": "I cannot find my phone anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0134"
+  },
+  {
+   "text": "that",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0135"
+  },
+  {
+   "text": "Please find the remote.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0136"
+  },
+  {
+   "text": "seven three",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0137"
+  },
+  {
+   "text": "Is anyone waiting in the kitchen?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0138"
+  },
+  {
+   "text": "go golf",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0139"
+  },
+  {
+   "text": "May I use the computer now?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0140"
+  },
+  {
+   "text": "charlie x-ray",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0141"
+  },
+  {
+   "text": "Please turn off my tablet.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0142"
+  },
+  {
+   "text": "they will you",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0143"
+  },
+  {
+   "text": "Please pass me my tablet.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0144"
+  },
+  {
+   "text": "eight",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0145"
+  },
+  {
+   "text": "I want to go to the garden after lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0146"
+  },
+  {
+   "text": "select",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0147"
+  },
+  {
+   "text": "Please move the radio.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0148"
+  },
+  {
+   "text": "india",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0149"
+  },
+  {
+   "text": "Please send a message to my coach this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0150"
+  },
+  {
+   "text": "space",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0151"
+  },
+  {
+   "text": "Please put my slippers where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0152"
+  },
+  {
+   "text": "it",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0153"
+  },
+  {
+   "text": "Please write that down for me.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0154"
+  },
+  {
+   "text": "six seven",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0155"
+  },
+  {
+   "text": "I feel thirsty right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0156"
+  },
+  {
+   "text": "go india",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0157"
+  },
+  {
+   "text": "Is anyone waiting in the park?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0158"
+  },
+  {
+   "text": "x-ray papa",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0159"
+  },
+  {
+   "text": "The bus comes on Monday morning.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0160"
+  },
+  {
+   "text": "will were",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0161"
+  },
+  {
+   "text": "I would like a bowl of soup for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0162"
+  },
+  {
+   "text": "nine",
+   "group": "aligned",
+   "kind": "digit",
+   "id": "p0163"
+  },
+  {
+   "text": "I would like an apple for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0164"
+  },
+  {
+   "text": "menu",
+   "group": "aligned",
+   "kind": "command",
+   "id": "p0165"
+  },
+  {
+   "text": "Please remind me about the visit on Sunday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0166"
+  },
+  {
+   "text": "juliet",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0167"
+  },
+  {
+   "text": "Help me sit up a little higher.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0168"
+  },
+  {
+   "text": "tab",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0169"
+  },
+  {
+   "text": "Please bring me the lamp.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0170"
+  },
+  {
+   "text": "he",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0171"
+  },
+  {
+   "text": "The package arrives before the weekend.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0172"
+  },
+  {
+   "text": "three eight",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0173"
+  },
+  {
+   "text": "Please move the remote.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0174"
+  },
+  {
+   "text": "go forward",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0175"
+  },
+  {
+   "text": "It is sunny outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0176"
+  },
+  {
+   "text": "india zulu",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0177"
+  },
+  {
+   "text": "I would love to listen to the radio this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0178"
+  },
+  {
+   "text": "about we at",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0179"
+  },
+  {
+   "text": "Which channel is the game on?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0180"
+  },
+  {
+   "text": "kilo",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0181"
+  },
+  {
+   "text": "Could I have some toast, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0182"
+  },
+  {
+   "text": "backspace",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0183"
+  },
+  {
+   "text": "I have an appointment on Monday afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0184"
+  },
+  {
+   "text": "was",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0185"
+  },
+  {
+   "text": "Let us take a short break and rest.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0186"
+  },
+  {
+   "text": "three three",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0187"
+  },
+  {
+   "text": "Could I have a banana, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0188"
+  },
+  {
+   "text": "go right",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0189"
+  },
+  {
+   "text": "Could I have a glass of juice, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0190"
+  },
+  {
+   "text": "charlie india",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0191"
+  },
+  {
+   "text": "I have an appointment on Wednesday afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0192"
+  },
+  {
+   "text": "what them that",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0193"
+  },
+  {
+   "text": "Will it be quite chilly this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0194"
+  },
+  {
+   "text": "lima",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0195"
+  },
+  {
+   "text": "Let us sing a song together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0196"
+  },
+  {
+   "text": "cancel",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0197"
+  },
+  {
+   "text": "Please put the spoon where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0198"
+  },
+  {
+   "text": "for",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0199"
+  },
+  {
+   "text": "Please close the radio.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0200"
+  },
+  {
+   "text": "two six",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0201"
+  },
+  {
+   "text": "I would like some rice for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0202"
+  },
+  {
+   "text": "go zero",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0203"
+  },
+  {
+   "text": "I would like a cup of tea for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0204"
+  },
+  {
+   "text": "hotel x-ray",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0205"
+  },
+  {
+   "text": "Please turn off the window.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0206"
+  },
+  {
+   "text": "be is",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0207"
+  },
+  {
+   "text": "The appointment is tomorrow evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0208"
+  },
+  {
+   "text": "mike",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0209"
+  },
+  {
+   "text": "Please pass me the door.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0210"
+  },
+  {
+   "text": "copy",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0211"
+  },
+  {
+   "text": "Could I have an apple, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0212"
+  },
+  {
+   "text": "on",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0213"
+  },
+  {
+   "text": "Please turn on the radio.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0214"
+  },
+  {
+   "text": "two zero",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0215"
+  },
+  {
+   "text": "Please put the cushion where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0216"
+  },
+  {
+   "text": "move forward",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0217"
+  },
+  {
+   "text": "Please turn on the remote.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0218"
+  },
+  {
+   "text": "yankee golf",
+   "group": "aligned",
+   "kind": "radio pair",
+   "id": "p0219"
+  },
+  {
+   "text": "Let us do a crossword together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0220"
+  },
+  {
+   "text": "of at what",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0221"
+  },
+  {
+   "text": "Please text my teacher this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0222"
+  },
+  {
+   "text": "november",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0223"
+  },
+  {
+   "text": "Please send a message to the neighbor this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0224"
+  },
+  {
+   "text": "paste",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0225"
+  },
+  {
+   "text": "Please text my aunt this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0226"
+  },
+  {
+   "text": "are",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0227"
+  },
+  {
+   "text": "Please turn on the window.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0228"
+  },
+  {
+   "text": "zero zero",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0229"
+  },
+  {
+   "text": "Dinner is next Thursday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0230"
+  },
+  {
+   "text": "move no",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0231"
+  },
+  {
+   "text": "I enjoy listening to music in the evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0232"
+  },
+  {
+   "text": "many when",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0233"
+  },
+  {
+   "text": "I cannot find my glasses anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0234"
+  },
+  {
+   "text": "oscar",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0235"
+  },
+  {
+   "text": "I would love to paint a picture this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0236"
+  },
+  {
+   "text": "save",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0237"
+  },
+  {
+   "text": "We should water the plants today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0238"
+  },
+  {
+   "text": "as",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0239"
+  },
+  {
+   "text": "My shift ends tomorrow evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0240"
+  },
+  {
+   "text": "five eight five",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0241"
+  },
+  {
+   "text": "I did not hear that, could you say it again?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0242"
+  },
+  {
+   "text": "move india",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0243"
+  },
+  {
+   "text": "My shift ends in the morning.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0244"
+  },
+  {
+   "text": "they by are",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0245"
+  },
+  {
+   "text": "Please take me to the library now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0246"
+  },
+  {
+   "text": "papa",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0247"
+  },
+  {
+   "text": "I cannot find my wallet anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0248"
+  },
+  {
+   "text": "open",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0249"
+  },
+  {
+   "text": "I have an appointment on Sunday afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0250"
+  },
+  {
+   "text": "with",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0251"
+  },
+  {
+   "text": "Please move the television.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0252"
+  },
+  {
+   "text": "nine three four",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0253"
+  },
+  {
+   "text": "Please remind me about the visit on Monday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0254"
+  },
+  {
+   "text": "move right",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0255"
+  },
+  {
+   "text": "Did the mail come yet?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0256"
+  },
+  {
+   "text": "in your",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0257"
+  },
+  {
+   "text": "Let us bake some bread together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0258"
+  },
+  {
+   "text": "quebec",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0259"
+  },
+  {
+   "text": "Please pass me the heater.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0260"
+  },
+  {
+   "text": "close",
+   "group": "aligned",
+   "kind": "computer command",
+   "id": "p0261"
+  },
+  {
+   "text": "The package arrives after dinner.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0262"
+  },
+  {
+   "text": "his",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0263"
+  },
+  {
+   "text": "Someone left a bag in the park.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0264"
+  },
+  {
+   "text": "one four six",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0265"
+  },
+  {
+   "text": "The movie begins at a quarter to six.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0266"
+  },
+  {
+   "text": "move up",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0267"
+  },
+  {
+   "text": "I would love to play a card game this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0268"
+  },
+  {
+   "text": "he up",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0269"
+  },
+  {
+   "text": "Someone left a bag in the bedroom.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0270"
+  },
+  {
+   "text": "romeo",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0271"
+  },
+  {
+   "text": "Will it be rainy this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0272"
+  },
+  {
+   "text": "they",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0273"
+  },
+  {
+   "text": "Thank you very much for your help.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0274"
+  },
+  {
+   "text": "one seven four",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0275"
+  },
+  {
+   "text": "How was your day?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0276"
+  },
+  {
+   "text": "move select",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0277"
+  },
+  {
+   "text": "My shift ends after dinner.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0278"
+  },
+  {
+   "text": "or it which",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0279"
+  },
+  {
+   "text": "I am going to rest my voice now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0280"
+  },
+  {
+   "text": "sierra",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0281"
+  },
+  {
+   "text": "What is the date today?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0282"
+  },
+  {
+   "text": "at",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0283"
+  },
+  {
+   "text": "I cannot find my hat anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0284"
+  },
+  {
+   "text": "six eight four",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0285"
+  },
+  {
+   "text": "Remind me to take my pills at noon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0286"
+  },
+  {
+   "text": "press up",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0287"
+  },
+  {
+   "text": "Could I have a cup of tea, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0288"
+  },
+  {
+   "text": "would that about",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0289"
+  },
+  {
+   "text": "Will it be windy this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0290"
+  },
+  {
+   "text": "tango",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0291"
+  },
+  {
+   "text": "I cannot find the newspaper anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0292"
+  },
+  {
+   "text": "be",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0293"
+  },
+  {
+   "text": "The garden looks lovely this spring.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0294"
+  },
+  {
+   "text": "three five two",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0295"
+  },
+  {
+   "text": "The bus comes after dinner.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0296"
+  },
+  {
+   "text": "press yes",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0297"
+  },
+  {
+   "text": "Please turn on my phone.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0298"
+  },
+  {
+   "text": "as were other",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0299"
+  },
+  {
+   "text": "I would love to sing a song this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0300"
+  },
+  {
+   "text": "uniform",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0301"
+  },
+  {
+   "text": "Please speak a little more slowly.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0302"
+  },
+  {
+   "text": "this",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0303"
+  },
+  {
+   "text": "The movie begins tomorrow evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0304"
+  },
+  {
+   "text": "three zero four",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0305"
+  },
+  {
+   "text": "Will it be cloudy this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0306"
+  },
+  {
+   "text": "press seven",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0307"
+  },
+  {
+   "text": "Please open the light.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0308"
+  },
+  {
+   "text": "one of was",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0309"
+  },
+  {
+   "text": "Please move the lamp.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0310"
+  },
+  {
+   "text": "victor",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0311"
+  },
+  {
+   "text": "Please call my sister this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0312"
+  },
+  {
+   "text": "from",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0313"
+  },
+  {
+   "text": "I feel worried right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0314"
+  },
+  {
+   "text": "two four seven",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0315"
+  },
+  {
+   "text": "Could I have some rice, please?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0316"
+  },
+  {
+   "text": "press two",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0317"
+  },
+  {
+   "text": "Please turn off my water.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0318"
+  },
+  {
+   "text": "were will",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0319"
+  },
+  {
+   "text": "Where did I leave my keys?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0320"
+  },
+  {
+   "text": "whiskey",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0321"
+  },
+  {
+   "text": "Please open the blanket.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0322"
+  },
+  {
+   "text": "have",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0323"
+  },
+  {
+   "text": "My shift ends at half past four.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0324"
+  },
+  {
+   "text": "two zero one",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0325"
+  },
+  {
+   "text": "I cannot find my keys anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0326"
+  },
+  {
+   "text": "press zero",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0327"
+  },
+  {
+   "text": "Will it be foggy this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0328"
+  },
+  {
+   "text": "one be how",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0329"
+  },
+  {
+   "text": "Please take me to the garden now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0330"
+  },
+  {
+   "text": "x-ray",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0331"
+  },
+  {
+   "text": "I want to go to the bedroom after lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0332"
+  },
+  {
+   "text": "or",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0333"
+  },
+  {
+   "text": "Please take me to the bathroom now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0334"
+  },
+  {
+   "text": "zero five six",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0335"
+  },
+  {
+   "text": "What time is it?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0336"
+  },
+  {
+   "text": "press one",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0337"
+  },
+  {
+   "text": "Please pass me my water.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0338"
+  },
+  {
+   "text": "had have",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0339"
+  },
+  {
+   "text": "Good morning, I hope you slept well.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0340"
+  },
+  {
+   "text": "yankee",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0341"
+  },
+  {
+   "text": "Please put my wallet where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0342"
+  },
+  {
+   "text": "by",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0343"
+  },
+  {
+   "text": "Please check the television.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0344"
+  },
+  {
+   "text": "zero four five",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0345"
+  },
+  {
+   "text": "I feel warm right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0346"
+  },
+  {
+   "text": "choose four",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0347"
+  },
+  {
+   "text": "Read the last message out loud.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0348"
+  },
+  {
+   "text": "this that some",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0349"
+  },
+  {
+   "text": "Please bring me my phone.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0350"
+  },
+  {
+   "text": "zulu",
+   "group": "aligned",
+   "kind": "radio",
+   "id": "p0351"
+  },
+  {
+   "text": "Are the lights still on?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0352"
+  },
+  {
+   "text": "had",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0353"
+  },
+  {
+   "text": "I feel a little dizzy right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0354"
+  },
+  {
+   "text": "zero seven two",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0355"
+  },
+  {
+   "text": "The bus comes at noon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0356"
+  },
+  {
+   "text": "choose yes",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0357"
+  },
+  {
+   "text": "Please give me my tablet.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0358"
+  },
+  {
+   "text": "the this out",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0359"
+  },
+  {
+   "text": "It is windy outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0360"
+  },
+  {
+   "text": "not",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0361"
+  },
+  {
+   "text": "Please put the newspaper where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0362"
+  },
+  {
+   "text": "eight three three eight",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0363"
+  },
+  {
+   "text": "Please put my hat where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0364"
+  },
+  {
+   "text": "choose bravo",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0365"
+  },
+  {
+   "text": "It is snowy outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0366"
+  },
+  {
+   "text": "some one that",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0367"
+  },
+  {
+   "text": "Is anyone waiting in the bathroom?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0368"
+  },
+  {
+   "text": "but",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0369"
+  },
+  {
+   "text": "Is anyone waiting in the library?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0370"
+  },
+  {
+   "text": "seven two four nine",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0371"
+  },
+  {
+   "text": "Someone left a bag in the bathroom.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0372"
+  },
+  {
+   "text": "choose three",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0373"
+  },
+  {
+   "text": "It is rainy outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0374"
+  },
+  {
+   "text": "about the",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0375"
+  },
+  {
+   "text": "Who is at the door?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0376"
+  },
+  {
+   "text": "what",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0377"
+  },
+  {
+   "text": "I will be ready in five minutes.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0378"
+  },
+  {
+   "text": "six zero four four",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0379"
+  },
+  {
+   "text": "The movie begins in the morning.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0380"
+  },
+  {
+   "text": "choose charlie",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0381"
+  },
+  {
+   "text": "Please write a note for my aunt this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0382"
+  },
+  {
+   "text": "his or in",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0383"
+  },
+  {
+   "text": "Please take me to the living room now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0384"
+  },
+  {
+   "text": "all",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0385"
+  },
+  {
+   "text": "Please turn off my chair.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0386"
+  },
+  {
+   "text": "three one nine eight",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0387"
+  },
+  {
+   "text": "Please put my phone where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0388"
+  },
+  {
+   "text": "choose echo",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0389"
+  },
+  {
+   "text": "The package arrives tomorrow evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0390"
+  },
+  {
+   "text": "by these your",
+   "group": "aligned",
+   "kind": "common phrase",
+   "id": "p0391"
+  },
+  {
+   "text": "Will it be very hot this weekend?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0392"
+  },
+  {
+   "text": "were",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0393"
+  },
+  {
+   "text": "I would like scrambled eggs for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0394"
+  },
+  {
+   "text": "two nine six five",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0395"
+  },
+  {
+   "text": "Please visit the neighbor this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0396"
+  },
+  {
+   "text": "say hotel",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0397"
+  },
+  {
+   "text": "When is the next appointment?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0398"
+  },
+  {
+   "text": "when",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0399"
+  },
+  {
+   "text": "Is anyone waiting in the bedroom?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0400"
+  },
+  {
+   "text": "two six nine zero",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0401"
+  },
+  {
+   "text": "Let us play a card game together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0402"
+  },
+  {
+   "text": "say one",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0403"
+  },
+  {
+   "text": "It is cloudy outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0404"
+  },
+  {
+   "text": "we",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0405"
+  },
+  {
+   "text": "Please invite my mother this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0406"
+  },
+  {
+   "text": "two zero eight six",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0407"
+  },
+  {
+   "text": "Please put my keys where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0408"
+  },
+  {
+   "text": "say yes",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0409"
+  },
+  {
+   "text": "I would like a banana for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0410"
+  },
+  {
+   "text": "there",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0411"
+  },
+  {
+   "text": "I cannot find the cushion anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0412"
+  },
+  {
+   "text": "zero one four one",
+   "group": "aligned",
+   "kind": "digit sequence",
+   "id": "p0413"
+  },
+  {
+   "text": "I would like a glass of juice for lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0414"
+  },
+  {
+   "text": "say zero",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0415"
+  },
+  {
+   "text": "I feel better today right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0416"
+  },
+  {
+   "text": "can",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0417"
+  },
+  {
+   "text": "Let us read a book together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0418"
+  },
+  {
+   "text": "say back",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0419"
+  },
+  {
+   "text": "Please find my water.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0420"
+  },
+  {
+   "text": "an",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0421"
+  },
+  {
+   "text": "I want to go to the living room after lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0422"
+  },
+  {
+   "text": "say menu",
+   "group": "aligned",
+   "kind": "command phrase",
+   "id": "p0423"
+  },
+  {
+   "text": "It is foggy outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0424"
+  },
+  {
+   "text": "your",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0425"
+  },
+  {
+   "text": "Please open the fan.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0426"
+  },
+  {
+   "text": "which",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0427"
+  },
+  {
+   "text": "Please read me the next page.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0428"
+  },
+  {
+   "text": "their",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0429"
+  },
+  {
+   "text": "I have an appointment on Tuesday afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0430"
+  },
+  {
+   "text": "said",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0431"
+  },
+  {
+   "text": "Someone left a bag in the pharmacy.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0432"
+  },
+  {
+   "text": "if",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0433"
+  },
+  {
+   "text": "Please bring me my glasses.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0434"
+  },
+  {
+   "text": "do",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0435"
+  },
+  {
+   "text": "Please give me the light.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0436"
+  },
+  {
+   "text": "will",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0437"
+  },
+  {
+   "text": "Please find my glasses.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0438"
+  },
+  {
+   "text": "each",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0439"
+  },
+  {
+   "text": "Please put my charger where I can reach it.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0440"
+  },
+  {
+   "text": "about",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0441"
+  },
+  {
+   "text": "It is quite chilly outside today.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0442"
+  },
+  {
+   "text": "how",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0443"
+  },
+  {
+   "text": "Please check my glasses.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0444"
+  },
+  {
+   "text": "out",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0445"
+  },
+  {
+   "text": "Please visit my son this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0446"
+  },
+  {
+   "text": "them",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0447"
+  },
+  {
+   "text": "Turn the volume up a little.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0448"
+  },
+  {
+   "text": "then",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0449"
+  },
+  {
+   "text": "The visit is tomorrow evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0450"
+  },
+  {
+   "text": "she",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0451"
+  },
+  {
+   "text": "Do we have any milk left?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0452"
+  },
+  {
+   "text": "many",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0453"
+  },
+  {
+   "text": "Someone left a bag in the grocery store.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0454"
+  },
+  {
+   "text": "some",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0455"
+  },
+  {
+   "text": "How long will it take?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0456"
+  },
+  {
+   "text": "so",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0457"
+  },
+  {
+   "text": "Please check my tablet.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0458"
+  },
+  {
+   "text": "these",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0459"
+  },
+  {
+   "text": "Turn the volume down a little.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0460"
+  },
+  {
+   "text": "would",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0461"
+  },
+  {
+   "text": "Please take me to the pharmacy now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0462"
+  },
+  {
+   "text": "other",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0463"
+  },
+  {
+   "text": "The visit is at noon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0464"
+  },
+  {
+   "text": "into",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0465"
+  },
+  {
+   "text": "I cannot find the spoon anywhere.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0466"
+  },
+  {
+   "text": "has",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0467"
+  },
+  {
+   "text": "Is the water warm enough?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0468"
+  },
+  {
+   "text": "more",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0469"
+  },
+  {
+   "text": "Please check the lamp.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0470"
+  },
+  {
+   "text": "her",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0471"
+  },
+  {
+   "text": "Please give me the remote.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0472"
+  },
+  {
+   "text": "like",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0473"
+  },
+  {
+   "text": "Please find the heater.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0474"
+  },
+  {
+   "text": "him",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0475"
+  },
+  {
+   "text": "I would love to do a crossword this evening.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0476"
+  },
+  {
+   "text": "see",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0477"
+  },
+  {
+   "text": "I feel tired right now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0478"
+  },
+  {
+   "text": "time",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0479"
+  },
+  {
+   "text": "Please take me to the kitchen now.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0480"
+  },
+  {
+   "text": "could",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0481"
+  },
+  {
+   "text": "Please close my glasses.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0482"
+  },
+  {
+   "text": "make",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0483"
+  },
+  {
+   "text": "Someone left a bag in the living room.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0484"
+  },
+  {
+   "text": "than",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0485"
+  },
+  {
+   "text": "Let us watch a movie together later.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0486"
+  },
+  {
+   "text": "first",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0487"
+  },
+  {
+   "text": "The visit is at a quarter to six.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0488"
+  },
+  {
+   "text": "been",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0489"
+  },
+  {
+   "text": "Dinner is before the weekend.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0490"
+  },
+  {
+   "text": "its",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0491"
+  },
+  {
+   "text": "I want to go to the kitchen after lunch.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0492"
+  },
+  {
+   "text": "who",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0493"
+  },
+  {
+   "text": "Please remind me about the visit on Wednesday.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0494"
+  },
+  {
+   "text": "now",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0495"
+  },
+  {
+   "text": "Is anyone waiting in the pharmacy?",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0496"
+  },
+  {
+   "text": "people",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0497"
+  },
+  {
+   "text": "Please close the blanket.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0498"
+  },
+  {
+   "text": "my",
+   "group": "aligned",
+   "kind": "common word",
+   "id": "p0499"
+  },
+  {
+   "text": "Please send a message to my teacher this afternoon.",
+   "group": "everyday",
+   "kind": "everyday",
+   "id": "p0500"
+  }
+ ]
+}

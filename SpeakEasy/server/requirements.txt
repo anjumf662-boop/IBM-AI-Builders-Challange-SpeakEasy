@@ -1,0 +1,10 @@
+torch
+transformers
+peft
+fastapi
+uvicorn
+python-multipart
+soundfile
+librosa
+numpy
+# optional mirrors: boto3 (S3), psycopg[binary] (Postgres)
